@@ -156,7 +156,7 @@ export default function Home() {
                 setSelectedSection("sup");
               }}
             >
-              ’Sup?
+              &apos;Sup?
             </MobileNavElement>
           </ul>
         </nav>
@@ -184,7 +184,7 @@ export default function Home() {
           >
             <div className="lg:p-4 lg:pt-0 lg:mt-[104px]">
               <Paragraph>
-                Over the past <Bold>10 years</Bold>, I’ve worked in various
+                Over the past <Bold>11 years</Bold>, I’ve worked in various
                 areas of digital design and development, including{" "}
                 <Bold>front-end development, API and full stack</Bold> projects
                 as well as <Bold>UI/UX design</Bold>. I consider myself a bit of
@@ -194,37 +194,27 @@ export default function Home() {
                   deliver experiences that are efficient, effective and
                   delightful
                 </Bold>
-                .
+                . 
               </Paragraph>
-              <Paragraph>
+              <Paragraph>I&apos;m currently working hard to build better digital health solutions for clinicians at{" "}
+                <a href="https://www.doximity.com/about/company" target="_blank" rel="noopener noreferrer">
+                  <Bold>Doximity</Bold>
+                </a>!</Paragraph>
+              {/* <Paragraph>
                 I’ve been lucky to work on many types of challenging projects
                 ranging from{" "}
                 <Bold>
                   static sites, complex single-page apps and extensive APIs
                 </Bold>{" "}
                 and in many business domains from medical, travel, utilities,
-                marketing and developer documentation (just to name a few).
-              </Paragraph>
+                marketing, banking and developer documentation (just to name a few).
+              </Paragraph> */}
               <Paragraph>
                 When I’m not at my computer, I’m enjoying the great outdoors
                 where you can find me{" "}
-                <Bold>sailing, trail running, paddling, hiking</Bold> or just
-                taking my dog, Cooper, on a walk through the jungles of O’ahu.
+                <Bold>sailing, paddling trail running, or hiking</Bold> through the jungles of O’ahu.
               </Paragraph>
-              <Callout>
-                <Paragraph color="yellow" marginBottom="mb-0">
-                  I’m currently looking for a <Bold>new challenge</Bold> and am
-                  open to a <Bold>new location</Bold> as well! If you’re
-                  interested in working together,{" "}
-                  <span
-                    className="underline cursor-pointer"
-                    onClick={() => setChatBotIsOpen(true)}
-                  >
-                    please reach out
-                  </span>
-                  !
-                </Paragraph>
-              </Callout>
+              
             </div>
           </section>
 

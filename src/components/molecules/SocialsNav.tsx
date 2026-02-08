@@ -3,6 +3,7 @@ import { faGithub, faLinkedin, faSpotify, faStrava } from "@fortawesome/free-bra
 import { faSun, faMoon } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { AnimatePresence, motion } from "framer-motion";
+import { McpIcon } from "@/components/atoms/McpIcon";
 
 interface SocialsNavProps {
     color?: string
@@ -14,6 +15,7 @@ export const SocialsNav: React.FC<SocialsNavProps> = ({ color = 'rgb(254 240 138
         <nav>
             <ul className="flex gap-4 align-self-end">
                 <li><a href="https://github.com/brah-edrick" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faGithub} /></a></li>
+                <li><a href="https://modelcontextprotocol.io" target="_blank" style={{ color }}><McpIcon size="lg" color={color} /></a></li>
                 <li><a href="https://www.linkedin.com/in/blhedrick/" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faLinkedin} /></a></li>
                 <li><a href="https://open.spotify.com/user/12138597312?si=7e5a9f0b1cfb4cd0" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faSpotify} /></a></li>
                 <li><a href="https://www.strava.com/athletes/118707041" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faStrava} /></a></li>
