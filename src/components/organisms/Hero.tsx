@@ -24,24 +24,26 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <aside className="md:sticky md:top-0 md:h-screen flex flex-col justify-between pt-24 pb-10 md:py-9 lg:py-12 md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
       {/* Top: Identity Lockup */}
-      <div className="flex items-center gap-3.5 pb-5 lg:pb-6 border-b border-hairline">
-        <div className="relative w-14 h-14 md:w-11 md:h-11 lg:w-14 lg:h-14 rounded-[6px] overflow-hidden border border-hairline-strong bg-surface shrink-0">
+      <div className="flex items-center gap-4 pb-5 lg:pb-6 border-b border-hairline">
+        <div className="relative w-[72px] h-[72px] md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-[6px] overflow-hidden border border-hairline-strong bg-surface shrink-0">
           <Image
             alt={SITE_CONFIG.name}
             src="/me.png"
             fill
             priority
-            sizes="56px"
+            sizes="(max-width: 1024px) 72px, 80px"
             className="object-cover"
           />
         </div>
         <div className="min-w-0">
-          <h1 className="font-display text-xl md:text-base lg:text-xl font-bold tracking-tight text-ink leading-tight">
+          <h1 className="font-display text-xl md:text-lg lg:text-2xl font-bold tracking-tight text-ink leading-tight">
             {SITE_CONFIG.name}
           </h1>
           <p className="font-mono text-xs md:text-[11px] lg:text-xs text-ink-muted mt-1 leading-snug">
             <span className="md:hidden lg:inline">Product </span>Design
-            Technologist <span className="text-hairline-strong">/</span>{" "}
+            Technologist
+          </p>
+          <p className="font-mono text-xs md:text-[11px] lg:text-xs text-ink-muted mt-0.5 leading-snug">
             <a
               href={SITE_CONFIG.companyUrl}
               target="_blank"
