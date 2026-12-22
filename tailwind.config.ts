@@ -22,6 +22,7 @@ const config: Config = {
       },
       colors: {
         canvas: "var(--bg)",
+        "pane-right": "var(--bg-right)",
         surface: "var(--surface)",
         "surface-subtle": "var(--surface-subtle)",
         ink: "var(--ink)",
