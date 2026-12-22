@@ -163,173 +163,174 @@ export default function Home() {
             onOpenChat={() => setChatBotIsOpen(true)}
           />
 
-          <main className="relative">
-            <div className="space-y-16 sm:space-y-20">
-              {/* 01 / ABOUT */}
-              <section id="about" className="scroll-mt-16 lg:scroll-mt-0">
-                <SectionHeader index="01" label="Overview" title="About" />
+          <main className="relative flex flex-col">
+            <div className="relative flex-1">
+              <div className="space-y-16 sm:space-y-20 pb-12">
+                {/* 01 / ABOUT */}
+                <section id="about" className="scroll-mt-16 lg:scroll-mt-0">
+                  <SectionHeader index="01" label="Overview" title="About" />
 
-                <div className="pt-2">
-                  <Paragraph size="lg" className="text-ink mb-5">
-                    Over the past <Bold>12+ years</Bold>, I’ve worked at the
-                    intersection of digital design and engineering—building{" "}
-                    <Bold>design systems, front-end architectures, APIs</Bold>,
-                    and thoughtful <Bold>UI/UX</Bold>.
-                  </Paragraph>
+                  <div className="pt-2">
+                    <Paragraph size="lg" className="text-ink mb-5">
+                      Over the past <Bold>12+ years</Bold>, I’ve worked at the
+                      intersection of digital design and engineering—building{" "}
+                      <Bold>design systems, front-end architectures, APIs</Bold>,
+                      and thoughtful <Bold>UI/UX</Bold>.
+                    </Paragraph>
 
-                  <Paragraph>
-                    I consider myself a bit of a chameleon. I’m in my element
-                    when collaborating closely with designers and engineers to
-                    ship experiences that are{" "}
-                    <Bold>
-                      efficient, consistent, and genuinely delightful
-                    </Bold>
-                    .
-                  </Paragraph>
+                    <Paragraph>
+                      I consider myself a bit of a chameleon. I’m in my element
+                      when collaborating closely with designers and engineers to
+                      ship experiences that are{" "}
+                      <Bold>
+                        efficient, consistent, and genuinely delightful
+                      </Bold>
+                      .
+                    </Paragraph>
 
-                  <Paragraph>
-                    Right now, I’m a <Bold>Product Design Technologist</Bold> at{" "}
-                    <ExternalLink href={SITE_CONFIG.companyUrl}>
-                      Doximity
-                    </ExternalLink>
-                    , helping champion consistency across the app—especially
-                    across marketing pages and the online physician scheduling
-                    service{" "}
-                    <ExternalLink href="https://www.amion.com/">
-                      AMiON
-                    </ExternalLink>
-                    .
-                  </Paragraph>
+                    <Paragraph>
+                      Right now, I’m a <Bold>Product Design Technologist</Bold> at{" "}
+                      <ExternalLink href={SITE_CONFIG.companyUrl}>
+                        Doximity
+                      </ExternalLink>
+                      , helping champion consistency across the app—especially
+                      across marketing pages and the online physician scheduling
+                      service{" "}
+                      <ExternalLink href="https://www.amion.com/">
+                        AMiON
+                      </ExternalLink>
+                      .
+                    </Paragraph>
 
-                  <Paragraph marginBottom="mb-8">
-                    When I’m away from the keyboard, you’ll find me out on the
-                    water sailing my <Bold>Hobie 33</Bold>, paddling, trail
-                    running, or hiking through the mountains and jungles of
-                    Oʻahu.
-                  </Paragraph>
+                    <Paragraph marginBottom="mb-8">
+                      When I’m away from the keyboard, you’ll find me out on the
+                      water sailing my <Bold>Hobie 33</Bold>, paddling, trail
+                      running, or hiking through the mountains and jungles of
+                      Oʻahu.
+                    </Paragraph>
 
-                  {/* At-a-Glance Swiss Spec Grid */}
-                  <dl className="grid grid-cols-1 sm:grid-cols-3 border border-hairline bg-surface rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-                    {AT_A_GLANCE.map((item) => (
-                      <div key={item.label} className="p-4 sm:p-5">
-                        <dt className="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted mb-1.5">
-                          {item.label}
-                        </dt>
-                        <dd className="font-display text-lg font-semibold text-ink leading-snug">
-                          {item.value}
-                        </dd>
-                        <dd className="text-xs text-ink-secondary mt-0.5">
-                          {item.detail}
-                        </dd>
-                      </div>
+                    {/* At-a-Glance Swiss Spec Grid */}
+                    <dl className="grid grid-cols-1 sm:grid-cols-3 border border-hairline bg-surface rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+                      {AT_A_GLANCE.map((item) => (
+                        <div key={item.label} className="p-4 sm:p-5">
+                          <dt className="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted mb-1.5">
+                            {item.label}
+                          </dt>
+                          <dd className="font-display text-lg font-semibold text-ink leading-snug">
+                            {item.value}
+                          </dd>
+                          <dd className="text-xs text-ink-secondary mt-0.5">
+                            {item.detail}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </section>
+
+                {/* 02 / CAREER */}
+                <section id="career" className="scroll-mt-16 lg:scroll-mt-0">
+                  <SectionHeader index="02" label="Experience" title="Career" />
+                  <div className="pt-2 space-y-6">
+                    {CAREER_ENTRIES.map((entry) => (
+                      <CareerEntry key={entry.id} entry={entry} />
                     ))}
-                  </dl>
-                </div>
-              </section>
+                  </div>
+                </section>
 
-              {/* 02 / CAREER */}
-              <section id="career" className="scroll-mt-16 lg:scroll-mt-0">
-                <SectionHeader index="02" label="Experience" title="Career" />
-                <div className="pt-2 space-y-6">
-                  {CAREER_ENTRIES.map((entry) => (
-                    <CareerEntry key={entry.id} entry={entry} />
-                  ))}
-                </div>
-              </section>
+                {/* 03 / PROJECTS */}
+                <section id="projects" className="scroll-mt-16 lg:scroll-mt-0">
+                  <SectionHeader
+                    index="03"
+                    label="Selected Work"
+                    title="Projects"
+                  />
+                  <div className="pt-2 space-y-8">
+                    {PROJECTS.map((project) => (
+                      <ProjectArticle key={project.id} project={project} />
+                    ))}
+                  </div>
+                </section>
 
-              {/* 03 / PROJECTS */}
-              <section id="projects" className="scroll-mt-16 lg:scroll-mt-0">
-                <SectionHeader
-                  index="03"
-                  label="Selected Work"
-                  title="Projects"
-                />
-                <div className="pt-2 space-y-8">
-                  {PROJECTS.map((project) => (
-                    <ProjectArticle key={project.id} project={project} />
-                  ))}
-                </div>
-              </section>
+                {/* 04 / CONNECT */}
+                <section id="connect" className="scroll-mt-16 lg:scroll-mt-0">
+                  <SectionHeader
+                    index="04"
+                    label="Get in Touch"
+                    title="Connect"
+                  />
 
-              {/* 04 / CONNECT */}
-              <section
-                id="connect"
-                className="scroll-mt-16 lg:scroll-mt-0 pb-24"
-              >
-                <SectionHeader
-                  index="04"
-                  label="Get in Touch"
-                  title="Connect"
-                />
+                  <div className="pt-2">
+                    <div className="border border-hairline bg-surface rounded-[6px] p-6 sm:p-8">
+                      <Paragraph size="lg" className="text-ink mb-3">
+                        Always happy to say hi.
+                      </Paragraph>
+                      <Paragraph marginBottom="mb-6">
+                        Whether you want to talk design systems, front-end
+                        architecture, MCP tooling, or swap notes on something
+                        you’re building—my inbox is always open.
+                      </Paragraph>
 
-                <div className="pt-2">
-                  <div className="border border-hairline bg-surface rounded-[6px] p-6 sm:p-8">
-                    <Paragraph size="lg" className="text-ink mb-3">
-                      Always happy to say hi.
-                    </Paragraph>
-                    <Paragraph marginBottom="mb-6">
-                      Whether you want to talk design systems, front-end
-                      architecture, MCP tooling, or swap notes on something
-                      you’re building—my inbox is always open.
-                    </Paragraph>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a
+                          href={SITE_CONFIG.email}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          <FontAwesomeIcon
+                            icon={faEnvelope}
+                            className="w-3.5 h-3.5"
+                          />
+                          <span>Get in touch</span>
+                        </a>
 
-                    <div className="flex flex-wrap items-center gap-3">
-                      <a
-                        href={SITE_CONFIG.email}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                      >
-                        <FontAwesomeIcon
-                          icon={faEnvelope}
-                          className="w-3.5 h-3.5"
-                        />
-                        <span>Get in touch</span>
-                      </a>
+                        <a
+                          href={SITE_CONFIG.socials.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-btn-secondary hover:bg-btn-secondary-hover text-ink hover:border-cta hover:text-cta font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          <FontAwesomeIcon
+                            icon={faLinkedin}
+                            className="w-3.5 h-3.5"
+                          />
+                          <span>LinkedIn</span>
+                        </a>
 
-                      <a
-                        href={SITE_CONFIG.socials.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-btn-secondary hover:bg-btn-secondary-hover text-ink hover:border-cta hover:text-cta font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                      >
-                        <FontAwesomeIcon
-                          icon={faLinkedin}
-                          className="w-3.5 h-3.5"
-                        />
-                        <span>LinkedIn</span>
-                      </a>
-
-                      <button
-                        type="button"
-                        onClick={() => setChatBotIsOpen(true)}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-btn-secondary hover:bg-btn-secondary-hover text-ink hover:border-accent hover:text-accent font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                      >
-                        <FontAwesomeIcon
-                          icon={faCommentDots}
-                          className="w-3.5 h-3.5"
-                        />
-                        <span>Chat with Brah Bot</span>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => setChatBotIsOpen(true)}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-btn-secondary hover:bg-btn-secondary-hover text-ink hover:border-accent hover:text-accent font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          <FontAwesomeIcon
+                            icon={faCommentDots}
+                            className="w-3.5 h-3.5"
+                          />
+                          <span>Chat with Brah Bot</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
+                </section>
+              </div>
 
-                  {/* Minimal Swiss Colophon */}
-                  <footer className="mt-10 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-ink-muted">
-                    <p>
-                      Crafted with <span className="text-ink">Aloha</span> in{" "}
-                      <span className="text-ink">{SITE_CONFIG.location}</span>{" "}
-                      <Emoji label="rainbow">🌈</Emoji>
-                    </p>
-                    <p>Next.js · TypeScript · Tailwind CSS</p>
-                  </footer>
-                </div>
-              </section>
+              {/* Bottom-fold scroll fade mask — stops cleanly above footer */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none sticky bottom-0 z-20 -mx-2 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"
+              />
             </div>
 
-            {/* Bottom-fold scroll fade mask scoped strictly to the right pane */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none sticky bottom-0 z-20 -mx-2 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"
-            />
+            {/* Minimal Swiss Colophon aligned with Hero's bottom Say Hi bar */}
+            <footer className="pb-10 lg:pb-12 pt-6 border-t border-hairline pr-14 xl:pr-0">
+              <div className="lg:h-9 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-ink-muted">
+                <p>
+                  Crafted with <span className="text-ink">Aloha</span> in{" "}
+                  <span className="text-ink">{SITE_CONFIG.location}</span>{" "}
+                  <Emoji label="rainbow">🌈</Emoji>
+                </p>
+                <p>Next.js · TypeScript · Tailwind CSS</p>
+              </div>
+            </footer>
           </main>
         </div>
       </div>
