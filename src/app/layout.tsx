@@ -84,7 +84,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://brah.work"),
   title: "Brandon Hedrick — Product Design Technologist & Full Stack Engineer",
   description:
-    "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering from Honolulu, HI.",
+    "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu—and sailing a Hobie 33 off Oʻahu.",
   keywords: [
     "Brandon Hedrick",
     "Product Design Technologist",
@@ -111,7 +111,7 @@ export const metadata: Metadata = {
     siteName: "brah.work",
     title: "Brandon Hedrick — Product Design Technologist & Full Stack Engineer",
     description:
-      "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering from Honolulu, HI.",
+      "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu—and sailing a Hobie 33 off Oʻahu.",
     images: [
       {
         url: "/me.png",

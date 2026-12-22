@@ -77,8 +77,9 @@ export const Hero: React.FC<HeroProps> = ({
         </p>
 
         <p className="text-[15px] leading-relaxed text-ink-secondary max-w-sm">
-          Designing and engineering cohesive digital systems, thoughtful
-          interfaces, and resilient web software from Honolulu.
+          Designing and engineering cohesive digital systems and thoughtful
+          interfaces in Honolulu—and sailing my Hobie 33 off Oʻahu whenever the
+          trade winds are up.
         </p>
 
         {/* Desktop Section Navigation */}

@@ -15,10 +15,10 @@
   --accent-hover: #b23419;
   --accent-soft: rgba(209, 67, 36, 0.08);
 
-  /* Non-white CTA & secondary button tokens (Nordic Petrol + Warm Stone) */
-  --cta: #1b4965;
-  --cta-hover: #13364b;
-  --cta-ink: #f6f5f1;
+  /* Primary CTA (Swiss Vermilion) & secondary button tokens (Warm Stone) */
+  --cta: #c93b1d;
+  --cta-hover: #a82e14;
+  --cta-ink: #faf9f6;
   --btn-secondary: #e7e3d9;
   --btn-secondary-hover: #dcd7cb;
 
@@ -41,10 +41,10 @@ html.dark {
   --accent-hover: #ff7a5c;
   --accent-soft: rgba(240, 100, 68, 0.13);
 
-  /* Non-white CTA & secondary button tokens (Fjord Teal + Slate) */
-  --cta: #26658a;
-  --cta-hover: #317ba6;
-  --cta-ink: #f6f5f1;
+  /* Primary CTA (Swiss Vermilion) & secondary button tokens (Deep Slate) */
+  --cta: #d94829;
+  --cta-hover: #ee5b3c;
+  --cta-ink: #faf9f6;
   --btn-secondary: #252521;
   --btn-secondary-hover: #31312c;
 }
