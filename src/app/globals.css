@@ -3,8 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f6f5f1;
-  --bg-right: #eceae2;
+  --bg-rgb: 246 245 241;
+  --bg-right-rgb: 236 234 226;
+  --bg: rgb(var(--bg-rgb));
+  --bg-right: rgb(var(--bg-right-rgb));
   --surface: #ffffff;
   --surface-subtle: #e7e4dc;
   --ink: #141413;
@@ -25,8 +27,10 @@
 }
 
 html.dark {
-  --bg: #161614;
-  --bg-right: #0d0d0c;
+  --bg-rgb: 22 22 20;
+  --bg-right-rgb: 13 13 12;
+  --bg: rgb(var(--bg-rgb));
+  --bg-right: rgb(var(--bg-right-rgb));
   --surface: #181816;
   --surface-subtle: #22221f;
   --ink: #f3f2ed;

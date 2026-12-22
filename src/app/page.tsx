@@ -139,7 +139,7 @@ export default function Home() {
               onOpenChat={() => setChatBotIsOpen(true)}
             />
 
-            <main className="relative flex flex-col md:pl-7 lg:pl-12 xl:pl-14">
+            <main className="relative isolate flex flex-col md:pl-7 lg:pl-12 xl:pl-14">
               {/* Full-bleed slightly darker right-pane backdrop from divider to right viewport edge */}
               <div
                 aria-hidden="true"

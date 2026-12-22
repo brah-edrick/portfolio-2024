@@ -21,8 +21,8 @@ const config: Config = {
         mono: ["var(--font-ibm-plex-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        canvas: "var(--bg)",
-        "pane-right": "var(--bg-right)",
+        canvas: "rgb(var(--bg-rgb) / <alpha-value>)",
+        "pane-right": "rgb(var(--bg-right-rgb) / <alpha-value>)",
         surface: "var(--surface)",
         "surface-subtle": "var(--surface-subtle)",
         ink: "var(--ink)",
