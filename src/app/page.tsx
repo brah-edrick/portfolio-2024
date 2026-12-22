@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -36,7 +36,19 @@ const SECTION_IDS = NAV_SECTIONS.map((s) => s.id) as SectionId[];
 export default function Home() {
   const [isChatBotOpen, setChatBotIsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 52);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const isHeaderSolid = isScrolled || isMobileMenuOpen;
 
   const navigateToSection = useCallback((id: SectionId) => {
     setIsMobileMenuOpen(false);
@@ -48,27 +60,43 @@ export default function Home() {
 
   return (
     <>
-      {/* Solid Mobile Sticky Header */}
-      <header className="md:hidden fixed top-0 inset-x-0 z-40 border-b border-hairline bg-canvas">
-        <div className="max-w-[1200px] mx-auto px-5 h-16 flex items-center justify-between">
-          <a
-            href="#about"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateToSection("about");
-            }}
-            className="flex items-center gap-2.5 no-underline"
-          >
-            <span
-              aria-hidden="true"
-              className="w-2 h-2 rounded-full bg-accent"
-            />
-            <span className="font-display font-semibold text-base tracking-tight text-ink">
-              {SITE_CONFIG.name}
-            </span>
-          </a>
+      {/* Mobile Header: buttons sit inline in Hero section at top, solidifies with animated name on scroll */}
+      <header
+        className={`md:hidden fixed top-0 inset-x-0 z-40 border-b transition-[background-color,border-color] duration-200 ease-out ${
+          isHeaderSolid
+            ? "pointer-events-auto bg-canvas border-hairline"
+            : "pointer-events-none bg-canvas/0 border-transparent"
+        }`}
+      >
+        <div className="max-w-[1200px] mx-auto px-5 h-16 flex items-center">
+          <AnimatePresence>
+            {isHeaderSolid && (
+              <motion.a
+                key="mobile-header-brand"
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="flex items-center gap-2.5 no-underline"
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full bg-accent"
+                />
+                <span className="font-display font-semibold text-base tracking-tight text-ink">
+                  {SITE_CONFIG.name}
+                </span>
+              </motion.a>
+            )}
+          </AnimatePresence>
 
-          <div className="flex items-center gap-2">
+          <div className="ml-auto pointer-events-auto flex items-center gap-2">
             <ThemeToggle />
             <button
               type="button"
@@ -120,7 +148,7 @@ export default function Home() {
                     className="w-full flex items-center gap-3 py-2.5 px-2 text-left text-accent font-mono text-xs uppercase tracking-widest"
                   >
                     <span className="text-[11px]">05</span>
-                    <span>Say hi (Brah Bot)</span>
+                    <span>Say Aloha (Brah Bot)</span>
                   </button>
                 </li>
               </ul>
@@ -139,19 +167,19 @@ export default function Home() {
               onOpenChat={() => setChatBotIsOpen(true)}
             />
 
-            <main className="relative isolate flex flex-col md:pl-7 lg:pl-12 xl:pl-14">
-              {/* Full-bleed slightly darker right-pane backdrop from divider to right viewport edge */}
+            <main className="relative isolate flex flex-col pt-px md:pt-0 md:pl-7 lg:pl-12 xl:pl-14">
+              {/* Full-bleed slightly darker content backdrop (edge-to-edge on mobile, right of divider on md+) */}
               <div
                 aria-hidden="true"
-                className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-screen bg-pane-right -z-10"
+                className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen md:left-0 md:translate-x-0 border-t border-hairline md:border-t-0 bg-pane-right -z-10"
               />
             <div className="relative flex-1">
-              <div className="space-y-16 sm:space-y-20 pb-12">
+              <div className="pb-12">
                 {/* 01 / ABOUT */}
                 <section id="about" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader index="01" label="Overview" title="About" />
 
-                  <div className="pt-2">
+                  <div className="pt-8">
                     <Paragraph size="lg" className="text-ink mb-5">
                       Over the past <Bold>12+ years</Bold>, I’ve worked at the
                       intersection of digital design and engineering, building{" "}
@@ -175,19 +203,19 @@ export default function Home() {
                       <ExternalLink href={SITE_CONFIG.companyUrl}>
                         Doximity
                       </ExternalLink>
-                      , helping champion consistency across the app, especially
-                      across marketing pages and the online physician scheduling
-                      service{" "}
+                      , where I serve as <Bold>lead designer</Bold> for the{" "}
                       <ExternalLink href="https://www.amion.com/">
                         AMiON
-                      </ExternalLink>
-                      . A big part of my workflow also leans heavily into AI
-                      tools for design and development, including{" "}
+                      </ExternalLink>{" "}
+                      desktop product while helping champion design and UI
+                      consistency across the broader app and marketing pages. A
+                      big part of my workflow also leans heavily into AI tools
+                      for design and development, including{" "}
                       <Bold>Claude Design, Codex, and writing custom skills</Bold>
                       .
                     </Paragraph>
 
-                    <Paragraph marginBottom="mb-8">
+                    <Paragraph marginBottom="mb-6">
                       When I’m away from the keyboard, you’ll find me out on the
                       water sailing my <Bold>Hobie 33</Bold>, paddling, trail
                       running, or hiking through the mountains and jungles of
@@ -214,9 +242,12 @@ export default function Home() {
                 </section>
 
                 {/* 02 / CAREER */}
-                <section id="career" className="scroll-mt-16 md:scroll-mt-0">
+                <section
+                  id="career"
+                  className="mt-8 md:mt-3 lg:mt-0 scroll-mt-16 md:scroll-mt-0"
+                >
                   <SectionHeader index="02" label="Experience" title="Career" />
-                  <div className="pt-2 space-y-6">
+                  <div className="pt-8 space-y-8">
                     {CAREER_ENTRIES.map((entry) => (
                       <CareerEntry key={entry.id} entry={entry} />
                     ))}
@@ -224,13 +255,16 @@ export default function Home() {
                 </section>
 
                 {/* 03 / PROJECTS */}
-                <section id="projects" className="scroll-mt-16 md:scroll-mt-0">
+                <section
+                  id="projects"
+                  className="mt-12 md:mt-10 scroll-mt-16 md:scroll-mt-0"
+                >
                   <SectionHeader
                     index="03"
                     label="Selected Work"
                     title="Projects"
                   />
-                  <div className="pt-2 space-y-8">
+                  <div className="pt-8 space-y-8">
                     {PROJECTS.map((project) => (
                       <ProjectArticle key={project.id} project={project} />
                     ))}
@@ -238,14 +272,17 @@ export default function Home() {
                 </section>
 
                 {/* 04 / CONNECT */}
-                <section id="connect" className="scroll-mt-16 md:scroll-mt-0">
+                <section
+                  id="connect"
+                  className="mt-12 md:mt-10 scroll-mt-16 md:scroll-mt-0"
+                >
                   <SectionHeader
                     index="04"
                     label="Get in Touch"
                     title="Connect"
                   />
 
-                  <div className="pt-2">
+                  <div className="pt-8">
                     <div className="border border-hairline bg-surface rounded-[6px] p-6 sm:p-8">
                       <Paragraph size="lg" className="text-ink mb-3">
                         Always happy to say hi.
@@ -301,7 +338,7 @@ export default function Home() {
               {/* Bottom-fold scroll fade mask (stops cleanly above footer) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none sticky bottom-0 z-20 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 md:from-pane-right md:via-pane-right/85 to-transparent"
+                className="pointer-events-none sticky bottom-0 z-20 h-20 -mt-20 bg-gradient-to-t from-pane-right via-pane-right/85 to-transparent"
               />
             </div>
 

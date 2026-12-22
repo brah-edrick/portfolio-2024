@@ -1,5 +1,7 @@
 export interface CareerItem {
   id: string;
+  index: string;
+  category: string;
   period: string;
   title: string;
   company: string;
@@ -72,14 +74,16 @@ export const AT_A_GLANCE = [
   },
   {
     label: "Off-Screen",
-    value: "Hobie 33",
-    detail: "Sailing & Trails on Oʻahu",
+    value: "Salty",
+    detail: "Sailboat Racing off Oʻahu",
   },
 ] as const;
 
 export const CAREER_ENTRIES: CareerItem[] = [
   {
     id: "doximity",
+    index: "01",
+    category: "Digital Health",
     period: "Feb 2026 - Present",
     title: "Product Design Technologist",
     company: "Doximity",
@@ -89,17 +93,17 @@ export const CAREER_ENTRIES: CareerItem[] = [
       "Bridging product design, front-end engineering, and AI-assisted workflows to build cohesive, high-craft digital health experiences for clinicians across the Doximity ecosystem.",
     highlights: [
       {
-        text: "Support design and UI consistency across the broader Doximity application, translating shared design language into resilient, reusable front-end patterns.",
-      },
-      {
-        text: "Elevate craft, responsiveness, and visual coherence across Doximity’s marketing pages alongside design and engineering partners.",
-      },
-      {
-        text: "Partner on the online physician scheduling service, strengthening interface consistency and usability across core scheduling workflows.",
+        text: "Serve as lead designer for the AMiON desktop product, driving product design, visual consistency, and usability across core online physician scheduling workflows.",
         link: {
           label: "AMiON",
           href: "https://www.amion.com/",
         },
+      },
+      {
+        text: "Support design and UI consistency across the broader Doximity application, translating shared design language into resilient, reusable front-end patterns.",
+      },
+      {
+        text: "Elevate craft, responsiveness, and visual coherence across Doximity’s marketing pages alongside design and engineering partners.",
       },
       {
         text: "Work heavily with AI design and development tools, including Claude Design, Codex, and authoring custom agent skills to accelerate prototyping, design exploration, and consistent implementation.",
@@ -122,6 +126,8 @@ export const CAREER_ENTRIES: CareerItem[] = [
   },
   {
     id: "redox",
+    index: "02",
+    category: "Healthcare Interop",
     period: "May 2018 - Oct 2025",
     title: "Senior / Staff Full Stack Engineer",
     company: "Redox",
@@ -165,6 +171,8 @@ export const CAREER_ENTRIES: CareerItem[] = [
   },
   {
     id: "accenture-song",
+    index: "03",
+    category: "Digital Agency",
     period: "Aug 2014 - May 2018",
     title: "Senior Front End Developer",
     company: "Accenture Song",

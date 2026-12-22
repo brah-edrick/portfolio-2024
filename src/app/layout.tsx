@@ -61,9 +61,9 @@ export const metadata: Metadata = {
       "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu, and sailing a Hobie 33 off Oʻahu.",
     images: [
       {
-        url: "/me.png",
-        width: 1200,
-        height: 1200,
+        url: "/me.jpg",
+        width: 430,
+        height: 430,
         alt: "Brandon Hedrick",
       },
     ],

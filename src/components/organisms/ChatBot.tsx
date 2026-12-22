@@ -60,7 +60,7 @@ const CurrentWorkPrompt: ChatPrompt = {
   label: "What are you working on?",
   botResponse: {
     botChat: [
-      "I'm a Product Design Technologist at Doximity, supporting design and UI consistency across the app, marketing pages, and AMiON.",
+      "I'm a Product Design Technologist at Doximity, where I'm the lead designer for the AMiON desktop product and support design and UI consistency across the app and marketing pages.",
       "I also work heavily with AI tools across design and development, including Claude Design, Codex, writing custom skills, and side projects like brah-mcp.",
     ],
     prompts: [

@@ -119,7 +119,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
           </ul>
         )}
 
-        <ul className="flex flex-wrap gap-1.5 pt-4 border-t border-hairline/80">
+        <ul className="flex flex-wrap gap-1.5 pt-4 border-t border-hairline/70">
           {project.skills.map((skill) => (
             <SkillPill key={skill}>{skill}</SkillPill>
           ))}

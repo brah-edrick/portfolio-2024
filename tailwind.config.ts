@@ -5,6 +5,7 @@ const config: Config = {
   content: [
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/utils/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     screens: {
@@ -23,12 +24,12 @@ const config: Config = {
       colors: {
         canvas: "rgb(var(--bg-rgb) / <alpha-value>)",
         "pane-right": "rgb(var(--bg-right-rgb) / <alpha-value>)",
-        surface: "var(--surface)",
-        "surface-subtle": "var(--surface-subtle)",
+        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
+        "surface-subtle": "rgb(var(--surface-subtle-rgb) / <alpha-value>)",
         ink: "var(--ink)",
         "ink-secondary": "var(--ink-secondary)",
         "ink-muted": "var(--ink-muted)",
-        hairline: "var(--border)",
+        hairline: "rgb(var(--border-rgb) / <alpha-value>)",
         "hairline-strong": "var(--border-strong)",
         accent: "var(--accent)",
         "accent-hover": "var(--accent-hover)",

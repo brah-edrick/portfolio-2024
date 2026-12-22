@@ -16,7 +16,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 }) => {
   return (
     <header
-      className={`sticky top-16 md:top-0 z-20 pt-5 md:pt-9 lg:pt-12 pb-4 mb-6 bg-canvas md:bg-pane-right border-b border-hairline ${className}`}
+      className={`sticky top-16 md:top-0 z-20 pt-5 md:pt-9 lg:pt-12 pb-4 bg-pane-right border-b border-hairline ${className}`}
     >
       <div className="flex items-center gap-2.5 mb-1.5">
         <span className="font-mono text-xs font-medium text-accent">
@@ -33,12 +33,6 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         </span>
       </div>
       <H2>{title}</H2>
-
-      {/* Smooth scroll fade curtain directly below the sticky header */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-full h-10 bg-gradient-to-b from-canvas via-canvas/80 md:from-pane-right md:via-pane-right/80 to-transparent"
-      />
     </header>
   );
 };

@@ -22,13 +22,13 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenChat,
 }) => {
   return (
-    <aside className="md:sticky md:top-0 md:h-screen flex flex-col justify-between pt-24 pb-10 md:py-9 lg:py-12 md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
+    <aside className="md:sticky md:top-0 md:h-screen flex flex-col justify-between pt-3.5 pb-10 md:py-9 lg:py-12 md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
       {/* Top: Identity Lockup */}
-      <div className="flex items-center gap-4 pb-5 lg:pb-6 border-b border-hairline">
-        <div className="relative w-[72px] h-[72px] md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-[6px] overflow-hidden border border-hairline-strong bg-surface shrink-0">
+      <div className="flex items-start md:items-center gap-3.5 xs:gap-4 pr-[88px] md:pr-0 pb-5 lg:pb-6 border-b border-hairline">
+        <div className="relative w-16 h-16 xs:w-[72px] xs:h-[72px] md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-[6px] overflow-hidden border border-hairline-strong bg-surface shrink-0">
           <Image
             alt={SITE_CONFIG.name}
-            src="/me.png"
+            src="/me.jpg"
             fill
             priority
             sizes="(max-width: 1024px) 72px, 80px"
@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({
           />
         </div>
         <div className="min-w-0">
-          <h1 className="font-display text-xl md:text-lg lg:text-2xl font-bold tracking-tight text-ink leading-tight">
+          <h1 className="font-display text-lg xs:text-xl md:text-lg lg:text-2xl font-bold tracking-tight text-ink leading-tight">
             {SITE_CONFIG.name}
           </h1>
           <p className="font-mono text-xs md:text-[11px] lg:text-xs text-ink-muted mt-1 leading-snug">
@@ -107,7 +107,7 @@ export const Hero: React.FC<HeroProps> = ({
             className="h-9 md:w-full lg:w-auto inline-flex items-center justify-center gap-2 px-3.5 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <FontAwesomeIcon icon={faCommentDots} className="w-3.5 h-3.5" />
-            <span>Say hi</span>
+            <span>Say Aloha</span>
           </button>
         </div>
       </div>
