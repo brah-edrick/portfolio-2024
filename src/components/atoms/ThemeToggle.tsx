@@ -28,7 +28,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       className={`inline-flex items-center justify-center rounded-[4px] border border-hairline bg-btn-secondary text-ink hover:bg-btn-secondary-hover hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         showLabel
           ? hideLabelOnTablet
-            ? "h-8 gap-2 px-2.5 md:w-8 md:gap-0 md:px-0 lg:w-auto lg:gap-2 lg:px-2.5"
+            ? "w-8 h-8 lg:w-auto lg:gap-2 lg:px-2.5"
             : "h-8 gap-2 px-2.5"
           : "w-9 h-9"
       } ${className}`}
@@ -61,7 +61,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       {showLabel && (
         <span
           className={`font-mono text-[11px] uppercase tracking-wider ${
-            hideLabelOnTablet ? "md:hidden lg:inline" : ""
+            hideLabelOnTablet ? "hidden lg:inline" : ""
           }`}
         >
           {mounted ? (isDark ? "Light" : "Dark") : "Theme"}

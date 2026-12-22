@@ -4,6 +4,7 @@ import React, { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
+  faBars,
   faClose,
   faCommentDots,
   faEnvelope,
@@ -15,6 +16,8 @@ import { ProjectArticle } from "@/components/organisms/ProjectArticle";
 import { ChatBot } from "@/components/organisms/ChatBot";
 import { SectionHeader } from "@/components/molecules/SectionHeader";
 import { ExternalLink } from "@/components/molecules/ExternalLink";
+import { MobileNavElement } from "@/components/atoms/NavElement";
+import { ThemeToggle } from "@/components/atoms/ThemeToggle";
 import { Paragraph } from "@/components/typography/Paragraph";
 import { Bold } from "@/components/typography/Bold";
 import { Emoji } from "@/components/typography/Emoji";
@@ -40,6 +43,7 @@ const VALID_FONTS = new Set([
 
 export default function Home() {
   const [isChatBotOpen, setChatBotIsOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
 
   // Keep ?font=<preset> URL parameter synchronized on mount and popstate
@@ -60,6 +64,7 @@ export default function Home() {
   }, []);
 
   const navigateToSection = useCallback((id: SectionId) => {
+    setIsMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -68,6 +73,87 @@ export default function Home() {
 
   return (
     <>
+      {/* Solid Mobile Sticky Header */}
+      <header className="md:hidden fixed top-0 inset-x-0 z-40 border-b border-hairline bg-canvas">
+        <div className="max-w-[1200px] mx-auto px-5 h-16 flex items-center justify-between">
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateToSection("about");
+            }}
+            className="flex items-center gap-2.5 no-underline"
+          >
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full bg-accent"
+            />
+            <span className="font-display font-semibold text-base tracking-tight text-ink">
+              {SITE_CONFIG.name}
+            </span>
+          </a>
+
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              className="w-9 h-9 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover flex items-center justify-center text-ink hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <FontAwesomeIcon
+                icon={isMobileMenuOpen ? faClose : faBars}
+                className="w-4 h-4"
+              />
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="overflow-hidden border-t border-hairline bg-canvas px-5"
+            >
+              <ul className="py-2">
+                {NAV_SECTIONS.map((section) => (
+                  <MobileNavElement
+                    key={section.id}
+                    index={section.index}
+                    href={`#${section.id}`}
+                    isSelected={activeSection === section.id}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSection(section.id);
+                    }}
+                  >
+                    {section.label}
+                  </MobileNavElement>
+                ))}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setChatBotIsOpen(true);
+                    }}
+                    className="w-full flex items-center gap-3 py-2.5 px-2 text-left text-accent font-mono text-xs uppercase tracking-widest"
+                  >
+                    <span className="text-[11px]">05</span>
+                    <span>Say hi (Brah Bot)</span>
+                  </button>
+                </li>
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </header>
+
       {/* Main Architectural Split Layout */}
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
         <div className="md:grid md:grid-cols-[270px_1fr] lg:grid-cols-[minmax(360px,430px)_1fr]">
@@ -81,7 +167,7 @@ export default function Home() {
             <div className="relative flex-1">
               <div className="space-y-16 sm:space-y-20 pb-12">
                 {/* 01 / ABOUT */}
-                <section id="about" className="scroll-mt-0">
+                <section id="about" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader index="01" label="Overview" title="About" />
 
                   <div className="pt-2">
@@ -143,7 +229,7 @@ export default function Home() {
                 </section>
 
                 {/* 02 / CAREER */}
-                <section id="career" className="scroll-mt-0">
+                <section id="career" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader index="02" label="Experience" title="Career" />
                   <div className="pt-2 space-y-6">
                     {CAREER_ENTRIES.map((entry) => (
@@ -153,7 +239,7 @@ export default function Home() {
                 </section>
 
                 {/* 03 / PROJECTS */}
-                <section id="projects" className="scroll-mt-0">
+                <section id="projects" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader
                     index="03"
                     label="Selected Work"
@@ -167,7 +253,7 @@ export default function Home() {
                 </section>
 
                 {/* 04 / CONNECT */}
-                <section id="connect" className="scroll-mt-0">
+                <section id="connect" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader
                     index="04"
                     label="Get in Touch"
