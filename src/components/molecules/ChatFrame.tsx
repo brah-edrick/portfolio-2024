@@ -40,7 +40,7 @@ export const ChatFrame: React.FC<ChatFrameProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14, scale: 0.98 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[370px] h-[440px] max-h-[70vh] flex flex-col rounded-[6px] border border-hairline-strong bg-surface shadow-2xl overflow-hidden"
+          className="font-sans fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[370px] h-[440px] max-h-[70vh] flex flex-col rounded-[6px] border border-hairline-strong bg-surface shadow-2xl overflow-hidden"
         >
           <div className="px-4 py-3 border-b border-hairline bg-surface-subtle flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -49,10 +49,10 @@ export const ChatFrame: React.FC<ChatFrameProps> = ({
                 className="w-2 h-2 rounded-full bg-accent"
               />
               <div className="flex flex-col">
-                <span className="font-display text-sm font-semibold text-ink leading-tight">
+                <span className="text-sm font-semibold text-ink leading-tight">
                   {title}
                 </span>
-                <span className="font-mono text-[10.5px] uppercase tracking-wider text-ink-muted">
+                <span className="text-xs text-ink-muted leading-snug">
                   {subtitle}
                 </span>
               </div>
