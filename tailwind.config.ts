@@ -16,9 +16,9 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
-        mono: ["var(--font-ibm-plex-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--active-font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--active-font-display)", "system-ui", "sans-serif"],
+        mono: ["var(--active-font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         canvas: "var(--bg)",
@@ -32,6 +32,11 @@ const config: Config = {
         accent: "var(--accent)",
         "accent-hover": "var(--accent-hover)",
         "accent-soft": "var(--accent-soft)",
+        cta: "var(--cta)",
+        "cta-hover": "var(--cta-hover)",
+        "cta-ink": "var(--cta-ink)",
+        "btn-secondary": "var(--btn-secondary)",
+        "btn-secondary-hover": "var(--btn-secondary-hover)",
       },
     },
   },

@@ -77,7 +77,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-surface-subtle hover:border-accent hover:text-accent font-mono text-[11px] uppercase tracking-wider text-ink transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-[11px] uppercase tracking-wider no-underline transition-colors"
               >
                 <span>Live</span>
                 <FontAwesomeIcon
@@ -91,7 +91,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-surface hover:border-accent hover:text-accent font-mono text-[11px] uppercase tracking-wider text-ink-secondary transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-mono text-[11px] uppercase tracking-wider text-ink no-underline transition-colors"
               >
                 <FontAwesomeIcon icon={faGithub} className="w-3 h-3" />
                 <span>Code</span>

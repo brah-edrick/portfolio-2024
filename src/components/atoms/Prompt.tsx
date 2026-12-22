@@ -13,7 +13,7 @@ export const Prompt: React.FC<PromptProps> = ({
   onClick,
   as = "button",
 }) => {
-  const classes = `px-3 py-1.5 font-mono text-[11.5px] border border-hairline-strong bg-surface text-ink hover:border-accent hover:text-accent rounded-[4px] inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`;
+  const classes = `px-3 py-1.5 font-mono text-[11.5px] border border-hairline-strong bg-btn-secondary text-ink hover:bg-cta hover:border-cta hover:text-cta-ink rounded-[4px] inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`;
 
   if (as === "span") {
     return <span className={classes}>{children}</span>;

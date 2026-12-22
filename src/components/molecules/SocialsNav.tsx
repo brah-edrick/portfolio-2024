@@ -53,7 +53,7 @@ export const SocialsNav: React.FC<SocialsNavProps> = ({ className = "" }) => {
               rel="noopener noreferrer"
               aria-label={item.name}
               title={item.name}
-              className="w-9 h-9 rounded-[4px] border border-hairline bg-surface flex items-center justify-center text-ink-secondary hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-9 h-9 rounded-[4px] border border-hairline bg-btn-secondary flex items-center justify-center text-ink-secondary hover:bg-btn-secondary-hover hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {item.render()}
             </a>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -32,11 +32,36 @@ import {
 } from "@/data/portfolio";
 
 const SECTION_IDS = NAV_SECTIONS.map((s) => s.id) as SectionId[];
+const VALID_FONTS = new Set([
+  "swiss",
+  "grotesk",
+  "editorial",
+  "nordic",
+  "bauhaus",
+  "plex",
+]);
 
 export default function Home() {
   const [isChatBotOpen, setChatBotIsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
+
+  // Keep ?font=<preset> URL parameter synchronized on mount and popstate
+  useEffect(() => {
+    const syncFontFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const font = (params.get("font") || "").toLowerCase();
+      if (VALID_FONTS.has(font)) {
+        document.documentElement.setAttribute("data-font", font);
+      } else {
+        document.documentElement.removeAttribute("data-font");
+      }
+    };
+
+    syncFontFromUrl();
+    window.addEventListener("popstate", syncFontFromUrl);
+    return () => window.removeEventListener("popstate", syncFontFromUrl);
+  }, []);
 
   const navigateToSection = useCallback((id: SectionId) => {
     setIsMobileMenuOpen(false);
@@ -75,7 +100,7 @@ export default function Home() {
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileMenuOpen}
-              className="w-9 h-9 rounded-[4px] border border-hairline bg-surface flex items-center justify-center text-ink hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-9 h-9 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover flex items-center justify-center text-ink hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <FontAwesomeIcon
                 icon={isMobileMenuOpen ? faClose : faBars}
@@ -93,7 +118,7 @@ export default function Home() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="overflow-hidden border-t border-hairline bg-surface px-5"
+              className="overflow-hidden border-t border-hairline bg-canvas px-5"
             >
               <ul className="py-2">
                 {NAV_SECTIONS.map((section) => (
@@ -138,141 +163,173 @@ export default function Home() {
             onOpenChat={() => setChatBotIsOpen(true)}
           />
 
-          <main className="py-6 lg:py-12 space-y-24 sm:space-y-28">
-            {/* 01 / ABOUT */}
-            <section id="about" className="scroll-mt-24 lg:scroll-mt-12">
-              <SectionHeader index="01" label="Overview" title="About" />
+          <main className="relative">
+            <div className="space-y-16 sm:space-y-20">
+              {/* 01 / ABOUT */}
+              <section id="about" className="scroll-mt-16 lg:scroll-mt-0">
+                <SectionHeader index="01" label="Overview" title="About" />
 
-              <Paragraph size="lg" className="text-ink mb-5">
-                Over the past <Bold>12+ years</Bold>, I’ve worked at the
-                intersection of digital design and engineering—building{" "}
-                <Bold>design systems, front-end architectures, APIs</Bold>, and
-                thoughtful <Bold>UI/UX</Bold>.
-              </Paragraph>
+                <div className="pt-2">
+                  <Paragraph size="lg" className="text-ink mb-5">
+                    Over the past <Bold>12+ years</Bold>, I’ve worked at the
+                    intersection of digital design and engineering—building{" "}
+                    <Bold>design systems, front-end architectures, APIs</Bold>,
+                    and thoughtful <Bold>UI/UX</Bold>.
+                  </Paragraph>
 
-              <Paragraph>
-                I consider myself a bit of a chameleon. I’m in my element when
-                collaborating closely with designers and engineers to ship
-                experiences that are{" "}
-                <Bold>efficient, consistent, and genuinely delightful</Bold>.
-              </Paragraph>
+                  <Paragraph>
+                    I consider myself a bit of a chameleon. I’m in my element
+                    when collaborating closely with designers and engineers to
+                    ship experiences that are{" "}
+                    <Bold>
+                      efficient, consistent, and genuinely delightful
+                    </Bold>
+                    .
+                  </Paragraph>
 
-              <Paragraph>
-                Right now, I’m a <Bold>Product Design Technologist</Bold> at{" "}
-                <ExternalLink href={SITE_CONFIG.companyUrl}>
-                  Doximity
-                </ExternalLink>
-                , helping champion consistency across the app—especially across
-                marketing pages and the online physician scheduling service{" "}
-                <ExternalLink href="https://www.amion.com/">AMiON</ExternalLink>
-                .
-              </Paragraph>
+                  <Paragraph>
+                    Right now, I’m a <Bold>Product Design Technologist</Bold> at{" "}
+                    <ExternalLink href={SITE_CONFIG.companyUrl}>
+                      Doximity
+                    </ExternalLink>
+                    , helping champion consistency across the app—especially
+                    across marketing pages and the online physician scheduling
+                    service{" "}
+                    <ExternalLink href="https://www.amion.com/">
+                      AMiON
+                    </ExternalLink>
+                    .
+                  </Paragraph>
 
-              <Paragraph marginBottom="mb-8">
-                When I’m away from the keyboard, you’ll find me out on the water
-                sailing my <Bold>Hobie 33</Bold>, paddling, trail running, or
-                hiking through the mountains and jungles of Oʻahu.
-              </Paragraph>
+                  <Paragraph marginBottom="mb-8">
+                    When I’m away from the keyboard, you’ll find me out on the
+                    water sailing my <Bold>Hobie 33</Bold>, paddling, trail
+                    running, or hiking through the mountains and jungles of
+                    Oʻahu.
+                  </Paragraph>
 
-              {/* At-a-Glance Swiss Spec Grid */}
-              <dl className="grid grid-cols-1 sm:grid-cols-3 border border-hairline bg-surface rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-                {AT_A_GLANCE.map((item) => (
-                  <div key={item.label} className="p-4 sm:p-5">
-                    <dt className="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted mb-1.5">
-                      {item.label}
-                    </dt>
-                    <dd className="font-display text-lg font-semibold text-ink leading-snug">
-                      {item.value}
-                    </dd>
-                    <dd className="text-xs text-ink-secondary mt-0.5">
-                      {item.detail}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-
-            {/* 02 / CAREER */}
-            <section id="career" className="scroll-mt-24 lg:scroll-mt-12">
-              <SectionHeader index="02" label="Experience" title="Career" />
-              <div className="space-y-6">
-                {CAREER_ENTRIES.map((entry) => (
-                  <CareerEntry key={entry.id} entry={entry} />
-                ))}
-              </div>
-            </section>
-
-            {/* 03 / PROJECTS */}
-            <section id="projects" className="scroll-mt-24 lg:scroll-mt-12">
-              <SectionHeader
-                index="03"
-                label="Selected Work"
-                title="Projects"
-              />
-              <div className="space-y-8">
-                {PROJECTS.map((project) => (
-                  <ProjectArticle key={project.id} project={project} />
-                ))}
-              </div>
-            </section>
-
-            {/* 04 / CONNECT */}
-            <section id="connect" className="scroll-mt-24 lg:scroll-mt-12 pb-16">
-              <SectionHeader index="04" label="Get in Touch" title="Connect" />
-
-              <div className="border border-hairline bg-surface rounded-[6px] p-6 sm:p-8">
-                <Paragraph size="lg" className="text-ink mb-3">
-                  Always happy to say hi.
-                </Paragraph>
-                <Paragraph marginBottom="mb-6">
-                  Whether you want to talk design systems, front-end
-                  architecture, MCP tooling, or swap notes on something you’re
-                  building—my inbox is always open.
-                </Paragraph>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={SITE_CONFIG.email}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-ink text-canvas hover:bg-accent hover:text-white font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <FontAwesomeIcon icon={faEnvelope} className="w-3.5 h-3.5" />
-                    <span>Get in touch</span>
-                  </a>
-
-                  <a
-                    href={SITE_CONFIG.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-surface text-ink hover:border-accent hover:text-accent font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <FontAwesomeIcon icon={faLinkedin} className="w-3.5 h-3.5" />
-                    <span>LinkedIn</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={() => setChatBotIsOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline bg-surface-subtle text-ink hover:border-accent hover:text-accent font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <FontAwesomeIcon
-                      icon={faCommentDots}
-                      className="w-3.5 h-3.5"
-                    />
-                    <span>Chat with Brah Bot</span>
-                  </button>
+                  {/* At-a-Glance Swiss Spec Grid */}
+                  <dl className="grid grid-cols-1 sm:grid-cols-3 border border-hairline bg-surface rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+                    {AT_A_GLANCE.map((item) => (
+                      <div key={item.label} className="p-4 sm:p-5">
+                        <dt className="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted mb-1.5">
+                          {item.label}
+                        </dt>
+                        <dd className="font-display text-lg font-semibold text-ink leading-snug">
+                          {item.value}
+                        </dd>
+                        <dd className="text-xs text-ink-secondary mt-0.5">
+                          {item.detail}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-              </div>
+              </section>
 
-              {/* Minimal Swiss Colophon */}
-              <footer className="mt-10 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-ink-muted">
-                <p>
-                  Crafted with <span className="text-ink">Aloha</span> in{" "}
-                  <span className="text-ink">{SITE_CONFIG.location}</span>{" "}
-                  <Emoji label="rainbow">🌈</Emoji>
-                </p>
-                <p>Next.js · TypeScript · Tailwind CSS</p>
-              </footer>
-            </section>
+              {/* 02 / CAREER */}
+              <section id="career" className="scroll-mt-16 lg:scroll-mt-0">
+                <SectionHeader index="02" label="Experience" title="Career" />
+                <div className="pt-2 space-y-6">
+                  {CAREER_ENTRIES.map((entry) => (
+                    <CareerEntry key={entry.id} entry={entry} />
+                  ))}
+                </div>
+              </section>
+
+              {/* 03 / PROJECTS */}
+              <section id="projects" className="scroll-mt-16 lg:scroll-mt-0">
+                <SectionHeader
+                  index="03"
+                  label="Selected Work"
+                  title="Projects"
+                />
+                <div className="pt-2 space-y-8">
+                  {PROJECTS.map((project) => (
+                    <ProjectArticle key={project.id} project={project} />
+                  ))}
+                </div>
+              </section>
+
+              {/* 04 / CONNECT */}
+              <section
+                id="connect"
+                className="scroll-mt-16 lg:scroll-mt-0 pb-24"
+              >
+                <SectionHeader
+                  index="04"
+                  label="Get in Touch"
+                  title="Connect"
+                />
+
+                <div className="pt-2">
+                  <div className="border border-hairline bg-surface rounded-[6px] p-6 sm:p-8">
+                    <Paragraph size="lg" className="text-ink mb-3">
+                      Always happy to say hi.
+                    </Paragraph>
+                    <Paragraph marginBottom="mb-6">
+                      Whether you want to talk design systems, front-end
+                      architecture, MCP tooling, or swap notes on something
+                      you’re building—my inbox is always open.
+                    </Paragraph>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={SITE_CONFIG.email}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <FontAwesomeIcon
+                          icon={faEnvelope}
+                          className="w-3.5 h-3.5"
+                        />
+                        <span>Get in touch</span>
+                      </a>
+
+                      <a
+                        href={SITE_CONFIG.socials.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-btn-secondary hover:bg-btn-secondary-hover text-ink hover:border-cta hover:text-cta font-mono text-xs uppercase tracking-wider no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <FontAwesomeIcon
+                          icon={faLinkedin}
+                          className="w-3.5 h-3.5"
+                        />
+                        <span>LinkedIn</span>
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={() => setChatBotIsOpen(true)}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-hairline-strong bg-btn-secondary hover:bg-btn-secondary-hover text-ink hover:border-accent hover:text-accent font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <FontAwesomeIcon
+                          icon={faCommentDots}
+                          className="w-3.5 h-3.5"
+                        />
+                        <span>Chat with Brah Bot</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Minimal Swiss Colophon */}
+                  <footer className="mt-10 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-ink-muted">
+                    <p>
+                      Crafted with <span className="text-ink">Aloha</span> in{" "}
+                      <span className="text-ink">{SITE_CONFIG.location}</span>{" "}
+                      <Emoji label="rainbow">🌈</Emoji>
+                    </p>
+                    <p>Next.js · TypeScript · Tailwind CSS</p>
+                  </footer>
+                </div>
+              </section>
+            </div>
+
+            {/* Bottom-fold scroll fade mask scoped strictly to the right pane */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none sticky bottom-0 z-20 -mx-2 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"
+            />
           </main>
         </div>
       </div>
@@ -283,7 +340,7 @@ export default function Home() {
         onClick={() => setChatBotIsOpen((prev) => !prev)}
         aria-label={isChatBotOpen ? "Close Brah Bot" : "Open Brah Bot"}
         title={isChatBotOpen ? "Close Brah Bot" : "Say hi to Brah Bot"}
-        className="fixed bottom-4 right-4 sm:right-6 z-50 h-12 w-12 rounded-[6px] border border-hairline-strong bg-ink text-canvas hover:bg-accent hover:border-accent hover:text-white shadow-lg flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="fixed bottom-4 right-4 sm:right-6 z-50 h-12 w-12 rounded-[6px] border border-cta-hover bg-cta text-cta-ink hover:bg-cta-hover shadow-lg flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

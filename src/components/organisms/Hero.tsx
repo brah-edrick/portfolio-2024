@@ -108,7 +108,7 @@ export const Hero: React.FC<HeroProps> = ({
         <button
           type="button"
           onClick={onOpenChat}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-ink text-canvas hover:bg-accent hover:text-white font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <FontAwesomeIcon icon={faCommentDots} className="w-3.5 h-3.5" />
           <span>Say hi</span>

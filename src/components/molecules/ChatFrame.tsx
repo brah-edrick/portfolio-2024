@@ -61,7 +61,7 @@ export const ChatFrame: React.FC<ChatFrameProps> = ({
               type="button"
               onClick={close}
               aria-label="Close chat"
-              className="w-7 h-7 rounded-[4px] flex items-center justify-center text-ink-muted hover:text-ink hover:bg-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-7 h-7 rounded-[4px] bg-btn-secondary hover:bg-btn-secondary-hover flex items-center justify-center text-ink-secondary hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <FontAwesomeIcon icon={faClose} className="w-3.5 h-3.5" />
             </button>

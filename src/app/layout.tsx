@@ -1,5 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import {
+  Inter,
+  Space_Grotesk,
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  Plus_Jakarta_Sans,
+  DM_Sans,
+  Newsreader,
+  Syne,
+  JetBrains_Mono,
+} from "next/font/google";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
@@ -20,9 +30,52 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-newsreader",
+  weight: ["500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: false,
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  variable: "--font-ibm-plex-sans",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
   weight: ["400", "500"],
   display: "swap",
 });
@@ -75,7 +128,7 @@ export const metadata: Metadata = {
   classification: "Portfolio",
 };
 
-const themeInitScript = `
+const initScript = `
   (function() {
     try {
       var stored = localStorage.getItem('brah-theme');
@@ -85,9 +138,27 @@ const themeInitScript = `
       } else {
         document.documentElement.classList.remove('dark');
       }
+      var params = new URLSearchParams(window.location.search);
+      var font = (params.get('font') || '').toLowerCase();
+      var validFonts = ['swiss', 'grotesk', 'editorial', 'nordic', 'bauhaus', 'plex'];
+      if (validFonts.indexOf(font) !== -1) {
+        document.documentElement.setAttribute('data-font', font);
+      }
     } catch (e) {}
   })();
 `;
+
+const fontVariables = [
+  inter.variable,
+  spaceGrotesk.variable,
+  plusJakarta.variable,
+  dmSans.variable,
+  newsreader.variable,
+  syne.variable,
+  ibmPlexSans.variable,
+  ibmPlexMono.variable,
+  jetbrainsMono.variable,
+].join(" ");
 
 export default function RootLayout({
   children,
@@ -95,13 +166,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={fontVariables}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body className="font-sans bg-canvas text-ink antialiased">
         <DarkModeProvider>{children}</DarkModeProvider>

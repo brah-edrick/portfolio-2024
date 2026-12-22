@@ -66,7 +66,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
               <div className="mt-2 h-1 w-10 bg-accent" />
             </div>
             <span className="font-mono text-[10px] text-ink-muted">
-              Space Grotesk / Inter
+              Display / Sans / Mono
             </span>
           </div>
           <div className="col-span-7 grid grid-rows-2 gap-3">
