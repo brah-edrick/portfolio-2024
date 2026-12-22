@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    reactStrictMode: false, // React Strict Mode is off
-}
+  reactStrictMode: true,
+};
+
 export default nextConfig;

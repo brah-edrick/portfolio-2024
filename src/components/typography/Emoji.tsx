@@ -1,5 +1,4 @@
 import React from "react";
-import { InvertOnLightMode } from "../atoms/InvertOnLightMode";
 
 interface EmojiProps {
   label?: string;
@@ -7,15 +6,19 @@ interface EmojiProps {
   className?: string;
 }
 
-export const Emoji: React.FC<EmojiProps> = ({ label, children, className }) => {
+export const Emoji: React.FC<EmojiProps> = ({
+  label,
+  children,
+  className = "",
+}) => {
   return (
-    <InvertOnLightMode
+    <span
       role="img"
-      aria-label={label || ""}
-      aria-hidden={label ? "false" : "true"}
-      className={className}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
+      className={`inline-block ${className}`}
     >
       {children}
-    </InvertOnLightMode>
+    </span>
   );
 };

@@ -3,60 +3,110 @@
 @tailwind utilities;
 
 :root {
-  --foreground: #FFF;
+  --bg-rgb: 246 245 241;
+  --bg-right-rgb: 236 234 226;
+  --bg: rgb(var(--bg-rgb));
+  --bg-right: rgb(var(--bg-right-rgb));
+  --surface-rgb: 255 255 255;
+  --surface-subtle-rgb: 231 228 220;
+  --surface: rgb(var(--surface-rgb));
+  --surface-subtle: rgb(var(--surface-subtle-rgb));
+  --ink: #141413;
+  --ink-secondary: #43423e;
+  --ink-muted: #6c6a63;
+  --border-rgb: 222 218 208;
+  --border: rgb(var(--border-rgb));
+  --border-strong: #c4bfb3;
+  --accent: #d14324;
+  --accent-hover: #b23419;
+  --accent-soft: rgba(209, 67, 36, 0.08);
+
+  /* Primary CTA (Swiss Vermilion) & secondary button tokens (Warm Stone) */
+  --cta: #c93b1d;
+  --cta-hover: #a82e14;
+  --cta-ink: #faf9f6;
+  --btn-secondary: #e7e3d9;
+  --btn-secondary-hover: #dcd7cb;
 }
 
-body {
-  min-height: 100vh;
-  color: var(--foreground);
-  background-image: url('/noise.svg');
-  background-size: 40%;
-  background-color: rgba(13, 13, 13, 1);
+html.dark {
+  --bg-rgb: 22 22 20;
+  --bg-right-rgb: 13 13 12;
+  --bg: rgb(var(--bg-rgb));
+  --bg-right: rgb(var(--bg-right-rgb));
+  --surface-rgb: 24 24 22;
+  --surface-subtle-rgb: 34 34 31;
+  --surface: rgb(var(--surface-rgb));
+  --surface-subtle: rgb(var(--surface-subtle-rgb));
+  --ink: #f3f2ed;
+  --ink-secondary: #c5c3bc;
+  --ink-muted: #8e8c84;
+  --border-rgb: 39 39 36;
+  --border: rgb(var(--border-rgb));
+  --border-strong: #3e3d39;
+  --accent: #f06444;
+  --accent-hover: #ff7a5c;
+  --accent-soft: rgba(240, 100, 68, 0.13);
+
+  /* Primary CTA (Swiss Vermilion) & secondary button tokens (Deep Slate) */
+  --cta: #d94829;
+  --cta-hover: #ee5b3c;
+  --cta-ink: #faf9f6;
+  --btn-secondary: #252521;
+  --btn-secondary-hover: #31312c;
 }
 
-a {
-  text-decoration: underline;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Fluid 16:9-locked proportional scaling above laptop widths (1080p, 1440p, 4K) */
+  @media (min-width: 1520px) {
+    html {
+      font-size: clamp(16px, min(1.0526vw, 1.8713vh), 30px);
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  /* Prevent mismatched CSS transitions (especially non-transitionable gradients) during theme switch */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
 }
 
-#fun-arc {
-  overflow: hidden;
-  height: 100vh;
-  width: 100vw;
-  position: fixed;
-  pointer-events: none;
-  z-index: -1;
+/* Subtle architectural dot grid background */
+.swiss-grid-bg {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-#fun-arc:after {
-  content: '';
-  display: block;
-  height: 200vw;
-  width: 200vw;
-  border-radius: 50%;
-  background-color: #fff;
-  position: absolute;
-  top: -150vw;
-  opacity: .03;
-  right: -100vw;
+/* Custom minimal scrollbar for chat panel */
+.swiss-scroll::-webkit-scrollbar {
+  width: 5px;
 }
 
-#dark-light-toggle-screen {
-  height: 100vh;
-  width: 100vw;
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  top: 0;
-  left: 0;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  z-index: 100;
+.swiss-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-#dark-light-toggle-screen.dark {
-  background-color: black;
-}
-
-#dark-light-toggle-screen.light {
-  background-color: white;
+.swiss-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
 }

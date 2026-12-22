@@ -3,39 +3,25 @@ import React from "react";
 interface ParagraphProps {
   children: React.ReactNode;
   className?: string;
-  color?: "default" | "yellow" | "white";
-  marginBottom?:
-    | "mb-0"
-    | "mb-1"
-    | "mb-2"
-    | "mb-3"
-    | "mb-4"
-    | "mb-5"
-    | "mb-6"
-    | "mb-8"
-    | "mb-10"
-    | "mb-12"
-    | "mb-16"
-    | "mb-20"
-    | "mb-24"
-    | "mb-32";
+  size?: "sm" | "base" | "lg";
+  marginBottom?: string;
 }
 
-const colorClasses = {
-  default: "text-white-300",
-  yellow: "text-yellow-200",
-  white: "text-white",
+const sizeClasses = {
+  sm: "text-sm leading-relaxed",
+  base: "text-[0.9375rem] leading-[1.72]",
+  lg: "text-base sm:text-lg leading-[1.68]",
 };
 
 export const Paragraph: React.FC<ParagraphProps> = ({
   children,
   className = "",
-  color = "default",
+  size = "base",
   marginBottom = "mb-4",
 }) => {
   return (
     <p
-      className={`${colorClasses[color]} text-sm leading-relaxed ${marginBottom} font-light ${className}`}
+      className={`text-ink-secondary font-normal ${sizeClasses[size]} ${marginBottom} ${className}`}
     >
       {children}
     </p>

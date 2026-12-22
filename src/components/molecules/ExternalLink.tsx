@@ -7,7 +7,6 @@ interface ExternalLinkProps {
   children: React.ReactNode;
   className?: string;
   showIcon?: boolean;
-  iconSize?: "xs" | "sm" | "lg" | "xl";
 }
 
 export const ExternalLink: React.FC<ExternalLinkProps> = ({
@@ -15,21 +14,19 @@ export const ExternalLink: React.FC<ExternalLinkProps> = ({
   children,
   className = "",
   showIcon = true,
-  iconSize = "xs",
 }) => {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`flex items-center underline text-yellow-400 hover:text-yellow-300 transition-colors ${className}`}
+      className={`group/link inline-flex items-center gap-1.5 text-ink hover:text-accent transition-colors underline decoration-hairline-strong underline-offset-4 hover:decoration-accent ${className}`}
     >
-      {children}
+      <span>{children}</span>
       {showIcon && (
         <FontAwesomeIcon
-          className="ml-1 opacity-40"
-          size={iconSize}
           icon={faArrowUpRightFromSquare}
+          className="w-2.5 h-2.5 text-ink-muted group-hover/link:text-accent transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
         />
       )}
     </a>

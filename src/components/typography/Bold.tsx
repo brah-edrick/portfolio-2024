@@ -5,6 +5,6 @@ interface BoldProps {
   className?: string;
 }
 
-export const Bold: React.FC<BoldProps> = ({ children, className }) => {
-  return <span className={`font-semibold ${className}`}>{children}</span>;
+export const Bold: React.FC<BoldProps> = ({ children, className = "" }) => {
+  return <span className={`font-medium text-ink ${className}`}>{children}</span>;
 };
