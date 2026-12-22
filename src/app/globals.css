@@ -22,11 +22,6 @@
   --cta-ink: #faf9f6;
   --btn-secondary: #e7e3d9;
   --btn-secondary-hover: #dcd7cb;
-
-  /* Default font preset: swiss */
-  --active-font-display: var(--font-plus-jakarta);
-  --active-font-sans: var(--font-inter);
-  --active-font-mono: var(--font-ibm-plex-mono);
 }
 
 html.dark {
@@ -49,43 +44,6 @@ html.dark {
   --cta-ink: #faf9f6;
   --btn-secondary: #252521;
   --btn-secondary-hover: #31312c;
-}
-
-/* URL-selectable font presets (?font=...) */
-html[data-font="swiss"] {
-  --active-font-display: var(--font-plus-jakarta);
-  --active-font-sans: var(--font-inter);
-  --active-font-mono: var(--font-ibm-plex-mono);
-}
-
-html[data-font="grotesk"] {
-  --active-font-display: var(--font-space-grotesk);
-  --active-font-sans: var(--font-inter);
-  --active-font-mono: var(--font-ibm-plex-mono);
-}
-
-html[data-font="editorial"] {
-  --active-font-display: var(--font-newsreader);
-  --active-font-sans: var(--font-plus-jakarta);
-  --active-font-mono: var(--font-ibm-plex-mono);
-}
-
-html[data-font="nordic"] {
-  --active-font-display: var(--font-dm-sans);
-  --active-font-sans: var(--font-dm-sans);
-  --active-font-mono: var(--font-jetbrains-mono);
-}
-
-html[data-font="bauhaus"] {
-  --active-font-display: var(--font-syne);
-  --active-font-sans: var(--font-dm-sans);
-  --active-font-mono: var(--font-jetbrains-mono);
-}
-
-html[data-font="plex"] {
-  --active-font-display: var(--font-ibm-plex-sans);
-  --active-font-sans: var(--font-ibm-plex-sans);
-  --active-font-mono: var(--font-ibm-plex-mono);
 }
 
 @layer base {

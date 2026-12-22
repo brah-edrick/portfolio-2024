@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -10,7 +10,7 @@ import {
   faEnvelope,
 } from "@fortawesome/free-solid-svg-icons";
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { Hero, type RailVariant } from "@/components/organisms/Hero";
+import { Hero } from "@/components/organisms/Hero";
 import { CareerEntry } from "@/components/organisms/CareerEntry";
 import { ProjectArticle } from "@/components/organisms/ProjectArticle";
 import { ChatBot } from "@/components/organisms/ChatBot";
@@ -18,7 +18,6 @@ import { SectionHeader } from "@/components/molecules/SectionHeader";
 import { ExternalLink } from "@/components/molecules/ExternalLink";
 import { MobileNavElement } from "@/components/atoms/NavElement";
 import { ThemeToggle } from "@/components/atoms/ThemeToggle";
-import { HonoluluConditions } from "@/components/atoms/HonoluluConditions";
 import { Paragraph } from "@/components/typography/Paragraph";
 import { Bold } from "@/components/typography/Bold";
 import { Emoji } from "@/components/typography/Emoji";
@@ -33,41 +32,11 @@ import {
 } from "@/data/portfolio";
 
 const SECTION_IDS = NAV_SECTIONS.map((s) => s.id) as SectionId[];
-const VALID_FONTS = new Set([
-  "swiss",
-  "grotesk",
-  "editorial",
-  "nordic",
-  "bauhaus",
-  "plex",
-]);
-const VALID_RAILS = new Set<RailVariant>(["1", "2", "3"]);
 
 export default function Home() {
   const [isChatBotOpen, setChatBotIsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [railVariant, setRailVariant] = useState<RailVariant>("1");
   const activeSection = useActiveSection(SECTION_IDS);
-
-  // Keep ?font=<preset> and ?rail=<1|2|3> URL parameters synchronized
-  useEffect(() => {
-    const syncParamsFromUrl = () => {
-      const params = new URLSearchParams(window.location.search);
-      const font = (params.get("font") || "").toLowerCase();
-      if (VALID_FONTS.has(font)) {
-        document.documentElement.setAttribute("data-font", font);
-      } else {
-        document.documentElement.removeAttribute("data-font");
-      }
-
-      const rail = (params.get("rail") || "") as RailVariant;
-      setRailVariant(VALID_RAILS.has(rail) ? rail : "1");
-    };
-
-    syncParamsFromUrl();
-    window.addEventListener("popstate", syncParamsFromUrl);
-    return () => window.removeEventListener("popstate", syncParamsFromUrl);
-  }, []);
 
   const navigateToSection = useCallback((id: SectionId) => {
     setIsMobileMenuOpen(false);
@@ -166,7 +135,6 @@ export default function Home() {
           <div className="md:grid md:grid-cols-[270px_1fr] lg:grid-cols-[minmax(360px,430px)_1fr]">
             <Hero
               activeSection={activeSection}
-              railVariant={railVariant}
               onNavigate={navigateToSection}
               onOpenChat={() => setChatBotIsOpen(true)}
             />
@@ -345,11 +313,7 @@ export default function Home() {
                   <span className="text-ink">{SITE_CONFIG.location}</span>{" "}
                   <Emoji label="rainbow">🌈</Emoji>
                 </p>
-                {railVariant === "2" ? (
-                  <HonoluluConditions variant="inline" showLocation={false} />
-                ) : (
-                  <p>Next.js · TypeScript · Tailwind CSS</p>
-                )}
+                <p>Next.js · TypeScript · Tailwind CSS</p>
               </div>
             </footer>
             </main>

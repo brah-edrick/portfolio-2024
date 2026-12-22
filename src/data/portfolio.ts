@@ -331,7 +331,7 @@ export const PROJECTS: ProjectItem[] = [
       "This site, reimagined around Scandinavian/Swiss typographic discipline, true light and dark design tokens, architectural hairlines, and purposeful motion.",
     highlights: [
       "Split-rail layout with live scroll-spy navigation and responsive mobile drawer.",
-      "Space Grotesk, Inter, and IBM Plex Mono type scale built with Tailwind CSS, Next.js, and Framer Motion.",
+      "Plus Jakarta Sans, Inter, and IBM Plex Mono type scale built with Tailwind CSS, Next.js, and Framer Motion.",
     ],
     skills: [
       "Next.js",
