@@ -61,7 +61,7 @@ const CurrentWorkPrompt: ChatPrompt = {
   botResponse: {
     botChat: [
       "I'm a Product Design Technologist at Doximity, supporting design and UI consistency across the app, marketing pages, and AMiON.",
-      "Outside of work, I love experimenting with design systems and AI tooling like brah-mcp.",
+      "I also work heavily with AI tools across design and development, including Claude Design, Codex, writing custom skills, and side projects like brah-mcp.",
     ],
     prompts: [
       { label: "Doximity ↗", href: SITE_CONFIG.companyUrl },

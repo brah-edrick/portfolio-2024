@@ -189,7 +189,8 @@ export default function Home() {
                     </Paragraph>
 
                     <Paragraph>
-                      Right now, I’m a <Bold>Product Design Technologist</Bold> at{" "}
+                      Right now, I’m a <Bold>Product Design Technologist</Bold>{" "}
+                      at{" "}
                       <ExternalLink href={SITE_CONFIG.companyUrl}>
                         Doximity
                       </ExternalLink>
@@ -199,6 +200,9 @@ export default function Home() {
                       <ExternalLink href="https://www.amion.com/">
                         AMiON
                       </ExternalLink>
+                      . A big part of my workflow also leans heavily into AI
+                      tools for design and development, including{" "}
+                      <Bold>Claude Design, Codex, and writing custom skills</Bold>
                       .
                     </Paragraph>
 

@@ -80,13 +80,13 @@ export const AT_A_GLANCE = [
 export const CAREER_ENTRIES: CareerItem[] = [
   {
     id: "doximity",
-    period: "Oct 2025 - Present",
+    period: "Feb 2026 - Present",
     title: "Product Design Technologist",
     company: "Doximity",
     companyUrl: "https://www.doximity.com/about/company",
     current: true,
     summary:
-      "Bridging product design and engineering to build cohesive, high-craft digital health experiences for clinicians across the Doximity ecosystem.",
+      "Bridging product design, front-end engineering, and AI-assisted workflows to build cohesive, high-craft digital health experiences for clinicians across the Doximity ecosystem.",
     highlights: [
       {
         text: "Support design and UI consistency across the broader Doximity application, translating shared design language into resilient, reusable front-end patterns.",
@@ -101,10 +101,17 @@ export const CAREER_ENTRIES: CareerItem[] = [
           href: "https://www.amion.com/",
         },
       },
+      {
+        text: "Work heavily with AI design and development tools, including Claude Design, Codex, and authoring custom agent skills to accelerate prototyping, design exploration, and consistent implementation.",
+      },
     ],
     skills: [
       "Design Systems",
       "UI Architecture",
+      "AI Tooling",
+      "Claude Design",
+      "Codex",
+      "Agent Skills",
       "React",
       "TypeScript",
       "Component Libraries",
