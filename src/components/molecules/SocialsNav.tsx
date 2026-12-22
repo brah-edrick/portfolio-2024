@@ -1,39 +1,65 @@
-import { useDarkMode } from "@/contexts/darkModeContext";
-import { faGithub, faLinkedin, faSpotify, faStrava } from "@fortawesome/free-brands-svg-icons"
-import { faSun, faMoon } from "@fortawesome/free-solid-svg-icons"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { AnimatePresence, motion } from "framer-motion";
+import React from "react";
+import {
+  faGithub,
+  faLinkedin,
+  faSpotify,
+  faStrava,
+} from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { McpIcon } from "@/components/atoms/McpIcon";
+import { SITE_CONFIG } from "@/data/portfolio";
 
 interface SocialsNavProps {
-    color?: string
+  className?: string;
 }
 
-export const SocialsNav: React.FC<SocialsNavProps> = ({ color = 'rgb(254 240 138)' }) => {
-    const { isDark, toggle } = useDarkMode();
-    return (
-        <nav>
-            <ul className="flex gap-4 align-self-end">
-                <li><a href="https://github.com/brah-edrick" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faGithub} /></a></li>
-                <li><a href="https://modelcontextprotocol.io" target="_blank" style={{ color }}><McpIcon size="lg" color={color} /></a></li>
-                <li><a href="https://www.linkedin.com/in/blhedrick/" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faLinkedin} /></a></li>
-                <li><a href="https://open.spotify.com/user/12138597312?si=7e5a9f0b1cfb4cd0" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faSpotify} /></a></li>
-                <li><a href="https://www.strava.com/athletes/118707041" target="_blank"><FontAwesomeIcon size="lg" color={color} icon={faStrava} /></a></li>
-                <li><button onClick={toggle}>
-                    <AnimatePresence mode="popLayout">
-                        <motion.span
-                            className="inline-block"
-                            initial={{ opacity: 0, y: isDark ? -20 : 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: isDark ? -20 : 20 }}
-                            transition={{ duration: 0.333, ease: 'backInOut' }}
-                            key={isDark ? 'light' : 'dark'}
-                        >
-                            <FontAwesomeIcon size="lg" color={color} icon={isDark ? faSun : faMoon} />
-                        </motion.span>
-                    </AnimatePresence>
-                </button></li>
-            </ul>
-        </nav>
-    );
-}
+const socialItems = [
+  {
+    name: "GitHub",
+    href: SITE_CONFIG.socials.github,
+    render: () => <FontAwesomeIcon icon={faGithub} className="w-4 h-4" />,
+  },
+  {
+    name: "brah-mcp (Model Context Protocol)",
+    href: SITE_CONFIG.socials.mcp,
+    render: () => <McpIcon size="1x" className="w-4 h-4" />,
+  },
+  {
+    name: "LinkedIn",
+    href: SITE_CONFIG.socials.linkedin,
+    render: () => <FontAwesomeIcon icon={faLinkedin} className="w-4 h-4" />,
+  },
+  {
+    name: "Spotify",
+    href: SITE_CONFIG.socials.spotify,
+    render: () => <FontAwesomeIcon icon={faSpotify} className="w-4 h-4" />,
+  },
+  {
+    name: "Strava",
+    href: SITE_CONFIG.socials.strava,
+    render: () => <FontAwesomeIcon icon={faStrava} className="w-4 h-4" />,
+  },
+];
+
+export const SocialsNav: React.FC<SocialsNavProps> = ({ className = "" }) => {
+  return (
+    <nav aria-label="Social links" className={className}>
+      <ul className="flex items-center gap-2">
+        {socialItems.map((item) => (
+          <li key={item.name}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={item.name}
+              title={item.name}
+              className="w-9 h-9 rounded-[4px] border border-hairline bg-surface flex items-center justify-center text-ink-secondary hover:text-accent hover:border-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {item.render()}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+};
