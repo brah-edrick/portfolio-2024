@@ -8,11 +8,13 @@ import { AnimatePresence, motion } from "framer-motion";
 
 interface ThemeToggleProps {
   showLabel?: boolean;
+  hideLabelOnTablet?: boolean;
   className?: string;
 }
 
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   showLabel = false,
+  hideLabelOnTablet = false,
   className = "",
 }) => {
   const { isDark, mounted, toggle } = useDarkMode();
@@ -24,7 +26,11 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={`inline-flex items-center justify-center rounded-[4px] border border-hairline bg-btn-secondary text-ink hover:bg-btn-secondary-hover hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-        showLabel ? "h-8 gap-2 px-2.5" : "w-9 h-9"
+        showLabel
+          ? hideLabelOnTablet
+            ? "w-8 h-8 lg:w-auto lg:gap-2 lg:px-2.5"
+            : "h-8 gap-2 px-2.5"
+          : "w-9 h-9"
       } ${className}`}
     >
       <span
@@ -53,7 +59,11 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         )}
       </span>
       {showLabel && (
-        <span className="font-mono text-[11px] uppercase tracking-wider">
+        <span
+          className={`font-mono text-[11px] uppercase tracking-wider ${
+            hideLabelOnTablet ? "hidden lg:inline" : ""
+          }`}
+        >
           {mounted ? (isDark ? "Light" : "Dark") : "Theme"}
         </span>
       )}

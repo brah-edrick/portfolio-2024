@@ -68,7 +68,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
       )}
 
       {/* Body */}
-      <div className="p-6 sm:p-7">
+      <div className="p-5 sm:p-6 md:p-5 lg:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <H3>{project.title}</H3>
           <div className="flex items-center gap-2">

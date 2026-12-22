@@ -74,7 +74,7 @@ export default function Home() {
   return (
     <>
       {/* Mobile Sticky Header */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-md">
+      <header className="md:hidden fixed top-0 inset-x-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-md">
         <div className="max-w-[1200px] mx-auto px-5 h-16 flex items-center justify-between">
           <a
             href="#about"
@@ -155,19 +155,19 @@ export default function Home() {
       </header>
 
       {/* Main Architectural Split Layout */}
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="lg:grid lg:grid-cols-[minmax(360px,430px)_1fr]">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="md:grid md:grid-cols-[270px_1fr] lg:grid-cols-[minmax(360px,430px)_1fr]">
           <Hero
             activeSection={activeSection}
             onNavigate={navigateToSection}
             onOpenChat={() => setChatBotIsOpen(true)}
           />
 
-          <main className="relative flex flex-col lg:pl-12 xl:pl-14">
+          <main className="relative flex flex-col md:pl-7 lg:pl-12 xl:pl-14">
             <div className="relative flex-1">
               <div className="space-y-16 sm:space-y-20 pb-12">
                 {/* 01 / ABOUT */}
-                <section id="about" className="scroll-mt-16 lg:scroll-mt-0">
+                <section id="about" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader index="01" label="Overview" title="About" />
 
                   <div className="pt-2">
@@ -212,11 +212,11 @@ export default function Home() {
                     {/* At-a-Glance Swiss Spec Grid */}
                     <dl className="grid grid-cols-1 sm:grid-cols-3 border border-hairline bg-surface rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-hairline">
                       {AT_A_GLANCE.map((item) => (
-                        <div key={item.label} className="p-4 sm:p-5">
+                        <div key={item.label} className="p-4 md:p-3.5 lg:p-5">
                           <dt className="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted mb-1.5">
                             {item.label}
                           </dt>
-                          <dd className="font-display text-lg font-semibold text-ink leading-snug">
+                          <dd className="font-display text-lg md:text-base lg:text-lg font-semibold text-ink leading-snug">
                             {item.value}
                           </dd>
                           <dd className="text-xs text-ink-secondary mt-0.5">
@@ -229,7 +229,7 @@ export default function Home() {
                 </section>
 
                 {/* 02 / CAREER */}
-                <section id="career" className="scroll-mt-16 lg:scroll-mt-0">
+                <section id="career" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader index="02" label="Experience" title="Career" />
                   <div className="pt-2 space-y-6">
                     {CAREER_ENTRIES.map((entry) => (
@@ -239,7 +239,7 @@ export default function Home() {
                 </section>
 
                 {/* 03 / PROJECTS */}
-                <section id="projects" className="scroll-mt-16 lg:scroll-mt-0">
+                <section id="projects" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader
                     index="03"
                     label="Selected Work"
@@ -253,7 +253,7 @@ export default function Home() {
                 </section>
 
                 {/* 04 / CONNECT */}
-                <section id="connect" className="scroll-mt-16 lg:scroll-mt-0">
+                <section id="connect" className="scroll-mt-16 md:scroll-mt-0">
                   <SectionHeader
                     index="04"
                     label="Get in Touch"
@@ -321,8 +321,8 @@ export default function Home() {
             </div>
 
             {/* Minimal Swiss Colophon aligned with Hero's bottom Say Hi bar */}
-            <footer className="pb-10 lg:pb-12 pt-6 border-t border-hairline pr-14 xl:pr-0">
-              <div className="lg:h-9 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-ink-muted">
+            <footer className="pb-10 md:pb-9 lg:pb-12 pt-5 lg:pt-6 border-t border-hairline pr-14 xl:pr-0">
+              <div className="md:min-h-[84px] lg:min-h-0 lg:h-9 flex flex-col lg:flex-row lg:items-center justify-center lg:justify-between gap-1.5 lg:gap-2 font-mono text-xs text-ink-muted">
                 <p>
                   Crafted with <span className="text-ink">Aloha</span> in{" "}
                   <span className="text-ink">{SITE_CONFIG.location}</span>{" "}

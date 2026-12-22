@@ -23,7 +23,7 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.35, ease: "easeOut" }}
-      className={`border border-hairline bg-surface rounded-[6px] p-6 sm:p-7 transition-colors hover:border-hairline-strong ${className}`}
+      className={`border border-hairline bg-surface rounded-[6px] p-5 sm:p-6 md:p-5 lg:p-7 transition-colors hover:border-hairline-strong ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span className="font-mono text-xs uppercase tracking-wider text-ink-muted">

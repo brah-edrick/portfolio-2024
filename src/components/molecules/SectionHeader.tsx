@@ -16,7 +16,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 }) => {
   return (
     <header
-      className={`sticky top-16 lg:top-0 z-20 pt-5 lg:pt-12 pb-4 mb-6 bg-canvas border-b border-hairline ${className}`}
+      className={`sticky top-16 md:top-0 z-20 pt-5 md:pt-9 lg:pt-12 pb-4 mb-6 bg-canvas border-b border-hairline ${className}`}
     >
       <div className="flex items-center gap-2.5 mb-1.5">
         <span className="font-mono text-xs font-medium text-accent">
