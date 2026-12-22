@@ -99,7 +99,13 @@ html[data-font="plex"] {
     min-height: 100vh;
     background-color: var(--bg);
     color: var(--ink);
-    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  /* Prevent mismatched CSS transitions (especially non-transitionable gradients) during theme switch */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
   }
 
   ::selection {

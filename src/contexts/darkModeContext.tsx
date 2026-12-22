@@ -23,6 +23,17 @@ DarkModeContext.displayName = "DarkModeContext";
 
 const STORAGE_KEY = "brah-theme";
 
+const applyThemeAtomically = (nextDark: boolean) => {
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
+  root.classList.toggle("dark", nextDark);
+  // Flush styles synchronously so gradients and surfaces paint in the same frame
+  void window.getComputedStyle(root).backgroundColor;
+  window.requestAnimationFrame(() => {
+    root.classList.remove("theme-switching");
+  });
+};
+
 export const DarkModeProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -36,7 +47,7 @@ export const DarkModeProvider: React.FC<PropsWithChildren> = ({ children }) => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleSystemChange = (e: MediaQueryListEvent) => {
       if (!localStorage.getItem(STORAGE_KEY)) {
-        root.classList.toggle("dark", e.matches);
+        applyThemeAtomically(e.matches);
         setIsDark(e.matches);
       }
     };
@@ -47,8 +58,7 @@ export const DarkModeProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const toggle = useCallback(() => {
     setIsDark((prev) => {
       const next = !prev;
-      const root = document.documentElement;
-      root.classList.toggle("dark", next);
+      applyThemeAtomically(next);
       try {
         localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
       } catch {
