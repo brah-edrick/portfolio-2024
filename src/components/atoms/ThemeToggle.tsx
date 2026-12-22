@@ -23,9 +23,15 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] border border-hairline bg-btn-secondary text-ink hover:bg-btn-secondary-hover hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${className}`}
+      className={`inline-flex items-center justify-center rounded-[4px] border border-hairline bg-btn-secondary text-ink hover:bg-btn-secondary-hover hover:border-hairline-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        showLabel ? "h-8 gap-2 px-2.5" : "w-9 h-9"
+      } ${className}`}
     >
-      <span className="relative w-3.5 h-3.5 flex items-center justify-center overflow-hidden">
+      <span
+        className={`relative flex items-center justify-center overflow-hidden ${
+          showLabel ? "w-3.5 h-3.5" : "w-4 h-4"
+        }`}
+      >
         {mounted ? (
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -38,12 +44,12 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
             >
               <FontAwesomeIcon
                 icon={isDark ? faSun : faMoon}
-                className="w-3.5 h-3.5"
+                className={showLabel ? "w-3.5 h-3.5" : "w-4 h-4"}
               />
             </motion.span>
           </AnimatePresence>
         ) : (
-          <span className="w-3.5 h-3.5" />
+          <span className={showLabel ? "w-3.5 h-3.5" : "w-4 h-4"} />
         )}
       </span>
       {showLabel && (
