@@ -36,52 +36,42 @@ export const HonoluluConditions: React.FC = () => {
   return (
     <div
       title={tooltip}
-      className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-ink-muted min-w-0"
+      className="font-mono min-w-0 leading-tight"
     >
-      <span
-        aria-hidden="true"
-        className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-      />
+      <div className="text-[10px] uppercase tracking-[0.14em] text-ink-muted truncate">
+        {SITE_CONFIG.location}
+      </div>
+
       <AnimatePresence mode="wait" initial={false}>
         {weather ? (
           <motion.div
             key="live"
-            initial={{ opacity: 0, y: 3 }}
+            initial={{ opacity: 0, y: 2 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -3 }}
-            transition={{ duration: 0.22 }}
-            className="flex items-center gap-1.5 min-w-0 whitespace-nowrap"
+            exit={{ opacity: 0, y: -2 }}
+            transition={{ duration: 0.2 }}
+            className="mt-0.5 flex items-center gap-1.5 text-[11.5px] tracking-wider text-ink whitespace-nowrap"
           >
-            <span className="hidden lg:inline text-ink font-medium">HNL</span>
-            <span
+            <svg
               aria-hidden="true"
-              className="hidden lg:inline text-hairline-strong"
+              viewBox="0 0 12 12"
+              className="w-2.5 h-2.5 text-accent shrink-0"
+              style={{
+                transform: `rotate(${(weather.windDegrees + 180) % 360}deg)`,
+              }}
             >
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1 text-ink">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 12 12"
-                className="w-2.5 h-2.5 text-accent shrink-0"
-                style={{
-                  transform: `rotate(${(weather.windDegrees + 180) % 360}deg)`,
-                }}
-              >
-                <path
-                  d="M6 1.25L9.25 10.25L6 8.35L2.75 10.25L6 1.25Z"
-                  fill="currentColor"
-                />
-              </svg>
-              <span>
-                {weather.windDirection} {weather.windSpeedKnots} KT
-              </span>
+              <path
+                d="M6 1.25L9.25 10.25L6 8.35L2.75 10.25L6 1.25Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span className="font-medium">
+              {weather.windDirection} {weather.windSpeedKnots} KT
             </span>
             <span aria-hidden="true" className="text-hairline-strong">
-              ·
+              /
             </span>
-            <span className="hidden lg:inline">{weather.tempF}°F</span>
-            <span className="lg:hidden">HNL</span>
+            <span className="text-ink-secondary">{weather.tempF}°F</span>
           </motion.div>
         ) : (
           <motion.div
@@ -89,17 +79,10 @@ export const HonoluluConditions: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            className="flex items-center gap-2 min-w-0"
+            transition={{ duration: 0.16 }}
+            className="mt-0.5 text-[11px] tracking-wider text-ink-secondary truncate"
           >
-            <span className="hidden lg:inline">{SITE_CONFIG.coordinates}</span>
-            <span
-              aria-hidden="true"
-              className="hidden lg:inline text-hairline-strong"
-            >
-              ·
-            </span>
-            <span className="uppercase truncate">{SITE_CONFIG.location}</span>
+            {SITE_CONFIG.coordinates}
           </motion.div>
         )}
       </AnimatePresence>
