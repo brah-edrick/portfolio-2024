@@ -322,7 +322,7 @@ export default function Home() {
 
             {/* Minimal Swiss Colophon aligned with Hero's bottom Say Hi bar */}
             <footer className="pb-10 md:pb-9 lg:pb-12 pt-5 lg:pt-6 border-t border-hairline pr-14 xl:pr-0">
-              <div className="md:min-h-[84px] lg:min-h-0 lg:h-9 flex flex-col lg:flex-row lg:items-center justify-center lg:justify-between gap-1.5 lg:gap-2 font-mono text-xs text-ink-muted">
+              <div className="md:min-h-[90px] lg:min-h-0 lg:h-9 flex flex-col lg:flex-row lg:items-center justify-center lg:justify-between gap-1.5 lg:gap-2 font-mono text-xs text-ink-muted">
                 <p>
                   Crafted with <span className="text-ink">Aloha</span> in{" "}
                   <span className="text-ink">{SITE_CONFIG.location}</span>{" "}
