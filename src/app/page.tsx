@@ -156,14 +156,14 @@ export default function Home() {
 
       {/* Main Architectural Split Layout */}
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="lg:grid lg:grid-cols-[minmax(320px,410px)_1fr] lg:gap-12 xl:gap-16">
+        <div className="lg:grid lg:grid-cols-[minmax(360px,430px)_1fr]">
           <Hero
             activeSection={activeSection}
             onNavigate={navigateToSection}
             onOpenChat={() => setChatBotIsOpen(true)}
           />
 
-          <main className="relative flex flex-col">
+          <main className="relative flex flex-col lg:pl-12 xl:pl-14">
             <div className="relative flex-1">
               <div className="space-y-16 sm:space-y-20 pb-12">
                 {/* 01 / ABOUT */}
@@ -316,7 +316,7 @@ export default function Home() {
               {/* Bottom-fold scroll fade mask — stops cleanly above footer */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none sticky bottom-0 z-20 -mx-2 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"
+                className="pointer-events-none sticky bottom-0 z-20 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"
               />
             </div>
 

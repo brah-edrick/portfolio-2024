@@ -21,7 +21,7 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenChat,
 }) => {
   return (
-    <aside className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between pt-24 pb-10 lg:py-12 lg:pr-12 lg:border-r lg:border-hairline">
+    <aside className="lg:sticky lg:top-0 lg:h-screen flex flex-col justify-between pt-24 pb-10 lg:py-12 lg:pr-12 xl:pr-14 lg:border-r lg:border-hairline">
       {/* Top coordinates + theme switch (desktop) */}
       <div className="hidden lg:flex items-center justify-between pb-6 border-b border-hairline">
         <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-ink-muted">
