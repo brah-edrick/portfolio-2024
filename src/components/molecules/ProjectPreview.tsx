@@ -16,7 +16,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
   if (previewType === "mcp") {
     return (
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-surface-subtle swiss-grid-bg p-5 sm:p-7 flex flex-col justify-between">
-        <div className="flex items-center justify-between font-mono text-[11px] text-ink-muted">
+        <div className="flex items-center justify-between font-mono text-[0.6875rem] text-ink-muted">
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-accent" />
             <span className="uppercase tracking-widest text-ink">
@@ -34,7 +34,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
             <div className="text-ink-muted mb-1.5">
               $ npx github:brah-edrick/brah-mcp
             </div>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px]">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[0.6875rem]">
               <span className="text-accent">→ tools</span>
               <span className="text-ink">profile</span>
               <span className="text-ink">career</span>
@@ -43,7 +43,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-ink-muted">
+        <div className="flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-widest text-ink-muted">
           <span>brah-edrick/brah-mcp</span>
           <span>Agent-Ready Portfolio</span>
         </div>
@@ -56,7 +56,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
       <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-hairline bg-surface-subtle p-5 sm:p-7 flex flex-col justify-between">
         <div className="grid grid-cols-12 gap-3 h-full items-stretch">
           <div className="col-span-5 border border-hairline bg-surface rounded-[4px] p-4 flex flex-col justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">
+            <span className="font-mono text-[0.625rem] uppercase tracking-widest text-ink-muted">
               21.31° N · HNL
             </span>
             <div>
@@ -65,14 +65,14 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
               </div>
               <div className="mt-2 h-1 w-10 bg-accent" />
             </div>
-            <span className="font-mono text-[10px] text-ink-muted">
+            <span className="font-mono text-[0.625rem] text-ink-muted">
               Display / Sans / Mono
             </span>
           </div>
           <div className="col-span-7 grid grid-rows-2 gap-3">
             <div className="border border-hairline bg-surface rounded-[4px] p-3.5 flex items-center justify-between">
               <div className="space-y-1.5">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                <div className="font-mono text-[0.625rem] uppercase tracking-widest text-accent">
                   01 / System
                 </div>
                 <div className="font-display text-sm sm:text-base font-semibold text-ink">
@@ -87,7 +87,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="border border-hairline bg-surface rounded-[4px] p-3 flex flex-col justify-between">
-                <span className="font-mono text-[10px] text-ink-muted uppercase">
+                <span className="font-mono text-[0.625rem] text-ink-muted uppercase">
                   Theme
                 </span>
                 <span className="font-mono text-xs text-ink">
@@ -95,7 +95,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
                 </span>
               </div>
               <div className="border border-hairline bg-surface rounded-[4px] p-3 flex flex-col justify-between">
-                <span className="font-mono text-[10px] text-ink-muted uppercase">
+                <span className="font-mono text-[0.625rem] text-ink-muted uppercase">
                   Craft
                 </span>
                 <span className="font-mono text-xs text-accent">
@@ -117,7 +117,7 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
         alt={imageAlt}
         src={imageSrc}
         fill
-        sizes="(max-width: 1024px) 100vw, 680px"
+        sizes="(max-width: 1024px) 100vw, 48vw"
         className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
       />
     </div>

@@ -40,7 +40,7 @@ export const ChatFrame: React.FC<ChatFrameProps> = ({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 14, scale: 0.98 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="font-mono fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[370px] h-[440px] max-h-[70vh] flex flex-col rounded-[6px] border border-hairline-strong bg-surface shadow-2xl overflow-hidden"
+          className="font-mono fixed bottom-20 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[23.125rem] h-[27.5rem] max-h-[70vh] flex flex-col rounded-[6px] border border-hairline-strong bg-surface shadow-2xl overflow-hidden"
         >
           <div className="px-4 py-3 border-b border-hairline bg-surface-subtle flex items-center justify-between">
             <div className="flex items-center gap-2.5">

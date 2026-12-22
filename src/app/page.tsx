@@ -159,8 +159,8 @@ export default function Home() {
 
       {/* Main Architectural Split Layout */}
       <div className="overflow-x-clip">
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="md:grid md:grid-cols-[270px_1fr] lg:grid-cols-[minmax(360px,430px)_1fr]">
+        <div className="max-w-[75rem] mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="md:grid md:grid-cols-[270px_1fr] lg:grid-cols-[minmax(22.5rem,26.875rem)_1fr]">
             <Hero
               activeSection={activeSection}
               onNavigate={navigateToSection}
@@ -226,7 +226,7 @@ export default function Home() {
                     <dl className="grid grid-cols-1 sm:grid-cols-3 border border-hairline bg-surface rounded-[6px] divide-y sm:divide-y-0 sm:divide-x divide-hairline">
                       {AT_A_GLANCE.map((item) => (
                         <div key={item.label} className="p-4 md:p-3.5 lg:p-5">
-                          <dt className="font-mono text-[10.5px] uppercase tracking-widest text-ink-muted mb-1.5">
+                          <dt className="font-mono text-[0.65625rem] uppercase tracking-widest text-ink-muted mb-1.5">
                             {item.label}
                           </dt>
                           <dd className="font-display text-lg md:text-base lg:text-lg font-semibold text-ink leading-snug">

@@ -31,7 +31,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
       className={`group border border-hairline bg-surface rounded-[6px] overflow-hidden transition-colors hover:border-hairline-strong ${className}`}
     >
       {/* Swiss Metadata Strip */}
-      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-[11px] text-ink-muted">
+      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-[0.6875rem] text-ink-muted">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-accent font-medium">{project.index}</span>
           <span aria-hidden="true" className="text-hairline-strong">
@@ -77,7 +77,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-[11px] uppercase tracking-wider no-underline transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-[0.6875rem] uppercase tracking-wider no-underline transition-colors"
               >
                 <span>Live</span>
                 <FontAwesomeIcon
@@ -91,7 +91,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-mono text-[11px] uppercase tracking-wider text-ink no-underline transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-mono text-[0.6875rem] uppercase tracking-wider text-ink no-underline transition-colors"
               >
                 <FontAwesomeIcon icon={faGithub} className="w-3 h-3" />
                 <span>Code</span>
@@ -111,7 +111,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
               >
                 <span
                   aria-hidden="true"
-                  className="mt-[8px] w-1 h-1 rounded-full bg-accent shrink-0"
+                  className="mt-[0.5rem] w-1 h-1 rounded-full bg-accent shrink-0"
                 />
                 <span>{highlight}</span>
               </li>

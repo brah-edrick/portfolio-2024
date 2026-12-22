@@ -26,7 +26,7 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
       className={`group border border-hairline bg-surface rounded-[6px] overflow-hidden transition-colors hover:border-hairline-strong ${className}`}
     >
       {/* Swiss Metadata Strip */}
-      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-[11px] text-ink-muted">
+      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-[0.6875rem] text-ink-muted">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-accent font-medium">{entry.index}</span>
           <span aria-hidden="true" className="text-hairline-strong">
@@ -48,7 +48,7 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
             <ExternalLink href={entry.companyUrl}>{entry.company}</ExternalLink>
           </H3>
           {entry.current && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-[11px] uppercase tracking-wider font-medium shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-[0.6875rem] uppercase tracking-wider font-medium shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-accent" />
               Current
             </span>
@@ -65,7 +65,7 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
             >
               <span
                 aria-hidden="true"
-                className="mt-[8px] w-1 h-1 rounded-full bg-accent shrink-0"
+                className="mt-[0.5rem] w-1 h-1 rounded-full bg-accent shrink-0"
               />
               <span>
                 {item.text}

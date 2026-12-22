@@ -26,7 +26,7 @@ export const NavElement: React.FC<NavElementProps> = ({
         }`}
       >
         <span
-          className={`font-mono text-[11px] tracking-wider transition-colors ${
+          className={`font-mono text-[0.6875rem] tracking-wider transition-colors ${
             isSelected ? "text-accent" : "text-ink-muted group-hover:text-ink"
           }`}
         >

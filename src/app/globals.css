@@ -65,6 +65,13 @@ html.dark {
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Fluid 16:9-locked proportional scaling above laptop widths (1080p, 1440p, 4K) */
+  @media (min-width: 1520px) {
+    html {
+      font-size: clamp(16px, min(1.0526vw, 1.8713vh), 30px);
+    }
+  }
+
   body {
     min-height: 100vh;
     background-color: var(--bg);

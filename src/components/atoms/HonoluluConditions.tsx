@@ -54,7 +54,7 @@ export const HonoluluConditions: React.FC<HonoluluConditionsProps> = ({
   return (
     <div
       title={tooltip}
-      className={`font-mono text-[11px] tracking-wider text-ink-muted min-w-0 min-h-[16px] flex items-center ${className}`}
+      className={`font-mono text-[0.6875rem] tracking-wider text-ink-muted min-w-0 min-h-[1rem] flex items-center ${className}`}
     >
       {status === "ready" && weather && (
         <motion.div

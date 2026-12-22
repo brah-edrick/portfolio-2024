@@ -22,7 +22,8 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenChat,
 }) => {
   return (
-    <aside className="md:sticky md:top-0 md:h-screen flex flex-col justify-between pt-3.5 pb-10 md:py-9 lg:py-12 md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
+    <aside className="md:sticky md:top-0 md:h-screen md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
+      <div className="flex flex-col justify-between h-full md:max-h-[56rem] pt-3.5 pb-10 md:py-9 lg:py-12">
       {/* Top: Identity Lockup */}
       <div className="flex items-start md:items-center gap-3.5 xs:gap-4 pr-[88px] md:pr-0 pb-5 lg:pb-6 border-b border-hairline">
         <div className="relative w-16 h-16 xs:w-[72px] xs:h-[72px] md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-[6px] overflow-hidden border border-hairline-strong bg-surface shrink-0">
@@ -31,7 +32,7 @@ export const Hero: React.FC<HeroProps> = ({
             src="/me.jpg"
             fill
             priority
-            sizes="(max-width: 1024px) 72px, 80px"
+            sizes="(max-width: 1024px) 72px, 160px"
             className="object-cover"
           />
         </div>
@@ -58,13 +59,13 @@ export const Hero: React.FC<HeroProps> = ({
 
       {/* Middle: Statement, Blurb, Section Nav */}
       <div className="my-auto py-5 md:py-5 lg:py-6">
-        <p className="font-display text-4xl sm:text-5xl md:text-[34px] lg:text-[52px] font-bold tracking-[-0.035em] leading-[1.04] text-ink mb-4 lg:mb-5">
+        <p className="font-display text-4xl sm:text-5xl md:text-[34px] lg:text-[3.25rem] font-bold tracking-[-0.035em] leading-[1.04] text-ink mb-4 lg:mb-5">
           Full Stack<span className="text-accent">.</span>
           <br />
           Full Sails<span className="text-accent">.</span>
         </p>
 
-        <p className="text-[15px] md:text-[13.5px] lg:text-[15px] leading-relaxed text-ink-secondary max-w-sm">
+        <p className="text-[0.9375rem] md:text-[13.5px] lg:text-[0.9375rem] leading-relaxed text-ink-secondary max-w-sm">
           Building cohesive, thoughtful web software from Honolulu by day, and
           chasing trade winds on my Hobie 33 when I’m off the clock.
         </p>
@@ -110,6 +111,7 @@ export const Hero: React.FC<HeroProps> = ({
             <span>Say Aloha</span>
           </button>
         </div>
+      </div>
       </div>
     </aside>
   );

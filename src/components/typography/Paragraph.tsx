@@ -9,7 +9,7 @@ interface ParagraphProps {
 
 const sizeClasses = {
   sm: "text-sm leading-relaxed",
-  base: "text-[15px] leading-[1.72]",
+  base: "text-[0.9375rem] leading-[1.72]",
   lg: "text-base sm:text-lg leading-[1.68]",
 };
 
