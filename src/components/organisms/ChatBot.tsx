@@ -33,7 +33,7 @@ const SayHiPrompt: ChatPrompt = {
         Hey! Always stoked to meet folks across design and engineering.{" "}
         <Emoji label="wave">👋</Emoji>
       </>,
-      "Drop me a note anytime—I'd love to hear what you're working on.",
+      "Drop me a note anytime. I'd love to hear what you're working on.",
     ],
     prompts: [
       { label: "Send an email ↗", href: SITE_CONFIG.email },
@@ -75,7 +75,7 @@ const McpPrompt: ChatPrompt = {
   label: "Tell me about brah-mcp",
   botResponse: {
     botChat: [
-      "brah-mcp is my personal Model Context Protocol server—it lets AI assistants query my career and projects directly.",
+      "brah-mcp is my personal Model Context Protocol server that lets AI assistants query my career and projects directly.",
       "Feel free to check out the source code on GitHub!",
     ],
     prompts: [

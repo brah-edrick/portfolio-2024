@@ -80,7 +80,7 @@ export const AT_A_GLANCE = [
 export const CAREER_ENTRIES: CareerItem[] = [
   {
     id: "doximity",
-    period: "Oct 2025 — Present",
+    period: "Oct 2025 - Present",
     title: "Product Design Technologist",
     company: "Doximity",
     companyUrl: "https://www.doximity.com/about/company",
@@ -115,7 +115,7 @@ export const CAREER_ENTRIES: CareerItem[] = [
   },
   {
     id: "redox",
-    period: "May 2018 — Oct 2025",
+    period: "May 2018 - Oct 2025",
     title: "Senior / Staff Full Stack Engineer",
     company: "Redox",
     companyUrl: "https://www.redoxengine.com/",
@@ -158,7 +158,7 @@ export const CAREER_ENTRIES: CareerItem[] = [
   },
   {
     id: "accenture-song",
-    period: "Aug 2014 — May 2018",
+    period: "Aug 2014 - May 2018",
     title: "Senior Front End Developer",
     company: "Accenture Song",
     companyUrl:
@@ -167,7 +167,7 @@ export const CAREER_ENTRIES: CareerItem[] = [
       "Delivered responsive web experiences and component systems across industries ranging from local brands to Fortune 500 enterprises.",
     highlights: [
       {
-        text: "Collaborated closely with design teams at Fjord, Chaotic Moon, and partner agencies—balancing visual craft with technical feasibility, timelines, and budgets.",
+        text: "Collaborated closely with design teams at Fjord, Chaotic Moon, and partner agencies, balancing visual craft with technical feasibility, timelines, and budgets.",
       },
       {
         text: "Adopted Brad Frost’s Atomic Design early in my career to build modular UI systems and establish a shared vocabulary between designers and developers.",
@@ -221,7 +221,7 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: "Sailing Logbook application screenshot",
     previewType: "image",
     summary:
-      "A clean digital logbook built with Next.js to record passages and days on the water—publicly browsable for readers, with authenticated keeper controls for logging and editing entries.",
+      "A clean digital logbook built with Next.js to record passages and days on the water. Publicly browsable for readers, with authenticated keeper controls for logging and editing entries.",
     highlights: [
       "Role-aware auth protecting API routes and conditionally rendering keeper actions.",
       "Shared client/server Zod schemas with React Hook Form, backed by NeonDB Postgres and Prisma with paginated, sortable endpoints.",
@@ -278,7 +278,7 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: "Redox API documentation website screenshot",
     previewType: "image",
     summary:
-      "A bespoke API documentation platform uniting engineering-maintained API contracts with headless CMS guides—built before turnkey doc frameworks fit the bill.",
+      "A bespoke API documentation platform uniting engineering-maintained API contracts with headless CMS guides, built before turnkey doc frameworks fit the bill.",
     highlights: [
       "Decoupled Contentful CMS architecture letting the documentation team manage navigation, ordering, and content across contexts.",
       "Statically rendered API schemas blended seamlessly with author-managed editorial guides and custom FlexSearch indexing.",
@@ -321,7 +321,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/brah-edrick/portfolio-2024",
     previewType: "swiss",
     summary:
-      "This site—reimagined around Scandinavian/Swiss typographic discipline, true light and dark design tokens, architectural hairlines, and purposeful motion.",
+      "This site, reimagined around Scandinavian/Swiss typographic discipline, true light and dark design tokens, architectural hairlines, and purposeful motion.",
     highlights: [
       "Split-rail layout with live scroll-spy navigation and responsive mobile drawer.",
       "Space Grotesk, Inter, and IBM Plex Mono type scale built with Tailwind CSS, Next.js, and Framer Motion.",

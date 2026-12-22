@@ -82,9 +82,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://brah.work"),
-  title: "Brandon Hedrick — Product Design Technologist & Full Stack Engineer",
+  title: "Brandon Hedrick - Product Design Technologist & Full Stack Engineer",
   description:
-    "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu—and sailing a Hobie 33 off Oʻahu.",
+    "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu, and sailing a Hobie 33 off Oʻahu.",
   keywords: [
     "Brandon Hedrick",
     "Product Design Technologist",
@@ -109,9 +109,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://brah.work",
     siteName: "brah.work",
-    title: "Brandon Hedrick — Product Design Technologist & Full Stack Engineer",
+    title: "Brandon Hedrick - Product Design Technologist & Full Stack Engineer",
     description:
-      "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu—and sailing a Hobie 33 off Oʻahu.",
+      "Product Design Technologist at Doximity with 12+ years bridging design systems, UI architecture, and full-stack engineering in Honolulu, and sailing a Hobie 33 off Oʻahu.",
     images: [
       {
         url: "/me.png",

@@ -173,7 +173,7 @@ export default function Home() {
                   <div className="pt-2">
                     <Paragraph size="lg" className="text-ink mb-5">
                       Over the past <Bold>12+ years</Bold>, I’ve worked at the
-                      intersection of digital design and engineering—building{" "}
+                      intersection of digital design and engineering, building{" "}
                       <Bold>design systems, front-end architectures, APIs</Bold>,
                       and thoughtful <Bold>UI/UX</Bold>.
                     </Paragraph>
@@ -193,7 +193,7 @@ export default function Home() {
                       <ExternalLink href={SITE_CONFIG.companyUrl}>
                         Doximity
                       </ExternalLink>
-                      , helping champion consistency across the app—especially
+                      , helping champion consistency across the app, especially
                       across marketing pages and the online physician scheduling
                       service{" "}
                       <ExternalLink href="https://www.amion.com/">
@@ -268,7 +268,7 @@ export default function Home() {
                       <Paragraph marginBottom="mb-6">
                         Whether you want to talk design systems, front-end
                         architecture, MCP tooling, or swap notes on something
-                        you’re building—my inbox is always open.
+                        you’re building, my inbox is always open.
                       </Paragraph>
 
                       <div className="flex flex-wrap items-center gap-3">
@@ -313,7 +313,7 @@ export default function Home() {
                 </section>
               </div>
 
-              {/* Bottom-fold scroll fade mask — stops cleanly above footer */}
+              {/* Bottom-fold scroll fade mask (stops cleanly above footer) */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none sticky bottom-0 z-20 h-20 -mt-20 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"

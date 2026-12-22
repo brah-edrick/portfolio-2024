@@ -30,7 +30,7 @@ export const HonoluluConditions: React.FC = () => {
   }, []);
 
   const tooltip = weather
-    ? `Live conditions off Honolulu — Wind ${weather.windDirection} at ${weather.windSpeedKnots} kt, ${weather.tempF}°F`
+    ? `Live conditions off Honolulu: Wind ${weather.windDirection} at ${weather.windSpeedKnots} kt, ${weather.tempF}°F`
     : `${SITE_CONFIG.location} (${SITE_CONFIG.coordinates})`;
 
   return (
