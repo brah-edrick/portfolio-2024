@@ -44,7 +44,7 @@ export const Hero: React.FC<HeroProps> = ({
             <span className="md:hidden lg:inline">Product </span>Design
             Technologist
           </p>
-          <p className="font-mono text-xs md:text-[11px] lg:text-xs text-ink-muted mt-0.5 leading-snug">
+          <p className="hidden md:block font-mono md:text-[11px] lg:text-xs text-ink-muted mt-0.5 leading-snug">
             <a
               href={SITE_CONFIG.companyUrl}
               target="_blank"
