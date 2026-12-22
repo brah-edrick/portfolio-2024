@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { ThemeToggle } from "../atoms/ThemeToggle";
+import { HonoluluConditions } from "../atoms/HonoluluConditions";
 import { NavElement } from "../atoms/NavElement";
 import { SocialsNav } from "../molecules/SocialsNav";
 import { NAV_SECTIONS, SITE_CONFIG, type SectionId } from "@/data/portfolio";
@@ -22,22 +23,9 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   return (
     <aside className="md:sticky md:top-0 md:h-screen flex flex-col justify-between pt-24 pb-10 md:py-9 lg:py-12 md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
-      {/* Top coordinates + theme switch (tablet & desktop) */}
+      {/* Top live Honolulu wind readout + theme switch (tablet & desktop) */}
       <div className="hidden md:flex items-center justify-between gap-2 pb-5 lg:pb-6 border-b border-hairline">
-        <div className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-ink-muted min-w-0">
-          <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-          />
-          <span className="hidden lg:inline">{SITE_CONFIG.coordinates}</span>
-          <span
-            aria-hidden="true"
-            className="hidden lg:inline text-hairline-strong"
-          >
-            ·
-          </span>
-          <span className="uppercase truncate">{SITE_CONFIG.location}</span>
-        </div>
+        <HonoluluConditions />
         <ThemeToggle showLabel hideLabelOnTablet />
       </div>
 
