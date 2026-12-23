@@ -48,8 +48,7 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
             <ExternalLink href={entry.companyUrl}>{entry.company}</ExternalLink>
           </H3>
           {entry.current && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-[0.6875rem] uppercase tracking-wider font-medium shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-[0.6875rem] uppercase tracking-wider font-medium shrink-0">
               Current
             </span>
           )}

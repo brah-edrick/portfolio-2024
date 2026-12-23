@@ -83,12 +83,8 @@ export default function Home() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex items-center gap-2.5 no-underline"
+                className="flex items-center no-underline"
               >
-                <span
-                  aria-hidden="true"
-                  className="w-2 h-2 rounded-full bg-accent"
-                />
                 <span className="font-display font-semibold text-base tracking-tight text-ink">
                   {SITE_CONFIG.name}
                 </span>

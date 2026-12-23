@@ -7,8 +7,6 @@ import { HonoluluConditions } from "../atoms/HonoluluConditions";
 import { NavElement } from "../atoms/NavElement";
 import { SocialsNav } from "../molecules/SocialsNav";
 import { NAV_SECTIONS, SITE_CONFIG, type SectionId } from "@/data/portfolio";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCommentDots } from "@fortawesome/free-solid-svg-icons";
 
 interface HeroProps {
   activeSection: SectionId;
@@ -107,7 +105,9 @@ export const Hero: React.FC<HeroProps> = ({
             onClick={onOpenChat}
             className="h-9 md:w-full lg:w-auto inline-flex items-center justify-center gap-2 px-3.5 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <FontAwesomeIcon icon={faCommentDots} className="w-3.5 h-3.5" />
+            <span className="text-sm leading-none" aria-hidden="true">
+              🤙
+            </span>
             <span>Say Aloha</span>
           </button>
         </div>
