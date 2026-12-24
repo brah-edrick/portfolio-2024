@@ -209,8 +209,37 @@ export const CAREER_ENTRIES: CareerItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "brah-mcp",
+    id: "sail-control-studio",
     index: "01",
+    title: "Sail Control Studio",
+    category: "AI-Directed Design & Build · Interactive 3D",
+    year: "2026",
+    liveUrl: "https://sailtrim.brah.work/",
+    repoUrl: "https://github.com/brah-edrick/sail-trim-simulator",
+    imageSrc: "/sail-control-studio.png",
+    imageAlt: "Sail Control Studio interactive 3D sail trim simulator screenshot",
+    previewType: "image",
+    summary:
+      "An interactive 3D sailing simulator built as a visual teaching tool for sail trim, designed and refined iteratively with AI using real-world sailing experience and sailing guides. Combines product design craft, domain intuition, and AI-assisted engineering to make complex sail behavior approachable.",
+    highlights: [
+      "Directed the end-to-end build with AI, pairing design critique with hands-on sailing experience and sail trim guides to refine visual hierarchy, rig geometry, and physical realism until everything felt true to life.",
+      "Designed intuitive visual teaching tools on top of a custom physics overhaul, including live draft scans, telltales, airflow maps, CAD wireframe and dark modes, and JSON state snapshots for inspecting edge cases.",
+      "Iterated heavily on interaction design and responsive mobile UX, refining dismissible panels, touch steering, non-overlapping camera framing, and a see-through slider ghost mode so you can watch sails react as you adjust trim.",
+    ],
+    skills: [
+      "AI-Directed Development",
+      "Product Design",
+      "Interaction Design",
+      "UI/UX Refinement",
+      "Three.js",
+      "TypeScript",
+      "Interactive Prototyping",
+      "Vercel",
+    ],
+  },
+  {
+    id: "brah-mcp",
+    index: "02",
     title: "brah-mcp",
     category: "MCP Server · AI Tooling",
     year: "2026",
@@ -226,7 +255,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "sailing-logbook",
-    index: "02",
+    index: "03",
     title: "Sailing Logbook",
     category: "Full Stack Web App",
     year: "2025",
@@ -257,7 +286,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "financial-simulations",
-    index: "03",
+    index: "04",
     title: "Financial Simulations Visualizer",
     category: "Data Visualization · UI/UX",
     year: "2024",
@@ -284,7 +313,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "redox-documentation",
-    index: "04",
+    index: "05",
     title: "Redox Documentation",
     category: "Developer Experience · CMS Architecture",
     year: "2022",
@@ -311,7 +340,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "bauhaus-funhaus",
-    index: "05",
+    index: "06",
     title: "Bauhaus Funhaus",
     category: "Generative Design · Creative Coding",
     year: "2024",
@@ -329,7 +358,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "portfolio-site",
-    index: "06",
+    index: "07",
     title: "brah.work",
     category: "Design Systems · Swiss Editorial",
     year: "2026",
