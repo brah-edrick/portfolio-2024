@@ -25,6 +25,7 @@ export interface ProjectItem {
   category: string;
   year: string;
   liveUrl?: string;
+  chromeStoreUrl?: string;
   repoUrl?: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -244,6 +245,8 @@ export const PROJECTS: ProjectItem[] = [
     category: "Generative Design · Chrome Extension",
     year: "2026",
     liveUrl: "https://brah-edrick.github.io/bauhaus-funhaus/",
+    chromeStoreUrl:
+      "https://chromewebstore.google.com/detail/bauhaus-funhaus/bkoadbjkbbackfgnnngmamjcabcfgbfk",
     repoUrl: "https://github.com/brah-edrick/bauhaus-funhaus",
     imageSrc: "/bauhaus-funhaus.png",
     imageAlt: "Bauhaus Funhaus generative SVG motif canvas screenshot",
