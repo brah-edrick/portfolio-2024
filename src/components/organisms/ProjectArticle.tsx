@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { faChrome, faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
 import { H3 } from "../typography/Headings";
 import { Paragraph } from "../typography/Paragraph";
@@ -71,7 +71,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
       <div className="p-5 sm:p-6 md:p-5 lg:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <H3>{project.title}</H3>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -84,6 +84,17 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                   icon={faArrowUpRightFromSquare}
                   className="w-2.5 h-2.5"
                 />
+              </a>
+            )}
+            {project.chromeStoreUrl && (
+              <a
+                href={project.chromeStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-mono text-[0.6875rem] uppercase tracking-wider text-ink no-underline transition-colors"
+              >
+                <FontAwesomeIcon icon={faChrome} className="w-3 h-3" />
+                <span>Chrome</span>
               </a>
             )}
             {project.repoUrl && (
