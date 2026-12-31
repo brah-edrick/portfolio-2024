@@ -144,8 +144,8 @@ export const Hero: React.FC<HeroProps> = ({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <aside className="md:sticky md:top-0 md:h-screen md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
-      <div className="flex flex-col justify-between h-full md:max-h-[56rem] pt-3.5 pb-10 md:py-9 lg:py-12">
+    <aside className="md:sticky md:top-0 md:h-[100dvh] md:overflow-y-auto md:overscroll-contain swiss-scroll md:-ml-6 md:pl-6 lg:-ml-8 lg:pl-8 md:pr-7 lg:pr-12 xl:pr-14 md:border-r md:border-hairline">
+      <div className="flex flex-col justify-between md:min-h-[min(100%,56rem)] pt-3.5 pb-10 md:py-9 lg:py-12">
       {/* Top: Identity Lockup */}
       <div className="flex items-start md:items-center gap-3.5 xs:gap-4 pr-[88px] md:pr-0 pb-5 lg:pb-6 border-b border-hairline">
         <div className="relative w-16 h-16 xs:w-[72px] xs:h-[72px] md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-[6px] overflow-hidden border border-hairline-strong bg-surface shrink-0">
