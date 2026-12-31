@@ -206,8 +206,8 @@ export const Hero: React.FC<HeroProps> = ({
         </p>
 
         <p className="text-[0.9375rem] md:text-[13.5px] lg:text-[0.9375rem] leading-relaxed text-ink-secondary max-w-sm">
-          Building cohesive, thoughtful web software from Honolulu by day, and
-          chasing trade winds on my Hobie 33 when I’m off the clock.
+          Bridging product design, front-end engineering, and AI workflows to
+          ship thoughtful web software.
         </p>
 
         {/* Tablet & Desktop Section Navigation */}
