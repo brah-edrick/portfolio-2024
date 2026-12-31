@@ -5,7 +5,6 @@ export interface CareerItem {
   title: string;
   company: string;
   companyUrl: string;
-  current?: boolean;
   summary: string;
   highlights: {
     text: string;
@@ -86,7 +85,6 @@ export const CAREER_ENTRIES: CareerItem[] = [
     title: "Product Design Technologist",
     company: "Doximity",
     companyUrl: "https://www.doximity.com/about/company",
-    current: true,
     summary:
       "Bridging product design, front-end engineering, and AI-assisted workflows to build cohesive, high-craft digital health experiences for clinicians across the Doximity ecosystem.",
     highlights: [

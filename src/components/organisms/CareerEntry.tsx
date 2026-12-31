@@ -33,18 +33,11 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
 
       {/* Body */}
       <div className="p-5 sm:p-6 md:p-5 lg:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-          <H3>
-            {entry.title}{" "}
-            <span className="font-normal text-ink-muted">at</span>{" "}
-            <ExternalLink href={entry.companyUrl}>{entry.company}</ExternalLink>
-          </H3>
-          {entry.current && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-xs font-medium shrink-0">
-              Current
-            </span>
-          )}
-        </div>
+        <H3 className="mb-4">
+          {entry.title}{" "}
+          <span className="font-normal text-ink-muted">at</span>{" "}
+          <ExternalLink href={entry.companyUrl}>{entry.company}</ExternalLink>
+        </H3>
 
         <Paragraph className="mb-4">{entry.summary}</Paragraph>
 
