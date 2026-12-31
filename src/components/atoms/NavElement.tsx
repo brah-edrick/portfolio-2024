@@ -151,7 +151,7 @@ export const VerticalNav: React.FC<VerticalNavProps> = ({
         {/* Floating left-margin vermilion dot with tapered decaying motion trail */}
         <svg
           aria-hidden="true"
-          className={`pointer-events-none absolute -left-4 top-0 w-[6px] h-full overflow-visible text-accent transition-opacity duration-150 ${
+          className={`pointer-events-none absolute -left-3 lg:-left-4 -translate-x-1/2 top-0 w-[6px] h-full overflow-visible text-accent transition-opacity duration-150 ${
             ready ? "opacity-100" : "opacity-0"
           }`}
         >
