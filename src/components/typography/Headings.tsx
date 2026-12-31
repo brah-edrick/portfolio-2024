@@ -23,7 +23,7 @@ export const H2: React.FC<HeadingProps> = ({ children, className = "" }) => (
 
 export const H3: React.FC<HeadingProps> = ({ children, className = "" }) => (
   <h3
-    className={`font-display text-lg sm:text-xl font-semibold tracking-tight text-ink ${className}`}
+    className={`font-display text-lg sm:text-xl font-semibold tracking-normal [word-spacing:0.06em] text-ink ${className}`}
   >
     {children}
   </h3>
