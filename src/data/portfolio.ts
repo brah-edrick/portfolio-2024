@@ -1,6 +1,5 @@
 export interface CareerItem {
   id: string;
-  index: string;
   category: string;
   period: string;
   title: string;
@@ -20,7 +19,6 @@ export interface CareerItem {
 
 export interface ProjectItem {
   id: string;
-  index: string;
   title: string;
   category: string;
   year: string;
@@ -54,10 +52,10 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_SECTIONS = [
-  { id: "about", index: "01", label: "About" },
-  { id: "career", index: "02", label: "Career" },
-  { id: "projects", index: "03", label: "Projects" },
-  { id: "connect", index: "04", label: "Connect" },
+  { id: "about", label: "About" },
+  { id: "career", label: "Career" },
+  { id: "projects", label: "Projects" },
+  { id: "connect", label: "Connect" },
 ] as const;
 
 export type SectionId = (typeof NAV_SECTIONS)[number]["id"];
@@ -83,7 +81,6 @@ export const AT_A_GLANCE = [
 export const CAREER_ENTRIES: CareerItem[] = [
   {
     id: "doximity",
-    index: "01",
     category: "Digital Health",
     period: "Feb 2026 - Present",
     title: "Product Design Technologist",
@@ -127,7 +124,6 @@ export const CAREER_ENTRIES: CareerItem[] = [
   },
   {
     id: "redox",
-    index: "02",
     category: "Healthcare Interop",
     period: "May 2018 - Oct 2025",
     title: "Senior / Staff Full Stack Engineer",
@@ -172,7 +168,6 @@ export const CAREER_ENTRIES: CareerItem[] = [
   },
   {
     id: "accenture-song",
-    index: "03",
     category: "Digital Agency",
     period: "Aug 2014 - May 2018",
     title: "Senior Front End Developer",
@@ -211,7 +206,6 @@ export const CAREER_ENTRIES: CareerItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "sail-control-studio",
-    index: "01",
     title: "Sail Control Studio",
     category: "AI-Directed Design & Build · Interactive 3D",
     year: "2026",
@@ -240,7 +234,6 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "bauhaus-funhaus",
-    index: "02",
     title: "Bauhaus Funhaus",
     category: "Generative Design · Chrome Extension",
     year: "2026",
@@ -270,7 +263,6 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "brah-mcp",
-    index: "03",
     title: "brah-mcp",
     category: "MCP Server · AI Tooling",
     year: "2026",
@@ -286,7 +278,6 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "sailing-logbook",
-    index: "04",
     title: "Sailing Logbook",
     category: "Full Stack Web App",
     year: "2025",
@@ -317,7 +308,6 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "financial-simulations",
-    index: "05",
     title: "Financial Simulations Visualizer",
     category: "Data Visualization · UI/UX",
     year: "2024",
@@ -344,7 +334,6 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "redox-documentation",
-    index: "06",
     title: "Redox Documentation",
     category: "Developer Experience · CMS Architecture",
     year: "2022",
@@ -371,7 +360,6 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "portfolio-site",
-    index: "07",
     title: "brah.work",
     category: "Design Systems · Swiss Editorial",
     year: "2026",

@@ -30,9 +30,7 @@ export const H3: React.FC<HeadingProps> = ({ children, className = "" }) => (
 );
 
 export const H4: React.FC<HeadingProps> = ({ children, className = "" }) => (
-  <h4
-    className={`font-mono text-xs uppercase tracking-widest text-ink-muted ${className}`}
-  >
+  <h4 className={`font-mono text-xs text-ink-muted ${className}`}>
     {children}
   </h4>
 );

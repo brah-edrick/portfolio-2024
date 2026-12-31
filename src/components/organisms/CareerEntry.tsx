@@ -25,18 +25,10 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className={`group border border-hairline bg-surface rounded-[6px] overflow-hidden transition-colors hover:border-hairline-strong ${className}`}
     >
-      {/* Swiss Metadata Strip */}
-      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-[0.6875rem] text-ink-muted">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="text-accent font-medium">{entry.index}</span>
-          <span aria-hidden="true" className="text-hairline-strong">
-            /
-          </span>
-          <span className="uppercase tracking-wider truncate">
-            {entry.category}
-          </span>
-        </div>
-        <span className="shrink-0 ml-3">{entry.period}</span>
+      {/* Metadata Strip */}
+      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-xs text-ink-muted">
+        <span className="truncate min-w-0">{entry.category}</span>
+        <span className="shrink-0 ml-3 tabular-nums">{entry.period}</span>
       </div>
 
       {/* Body */}
@@ -48,7 +40,7 @@ export const CareerEntry: React.FC<CareerEntryProps> = ({
             <ExternalLink href={entry.companyUrl}>{entry.company}</ExternalLink>
           </H3>
           {entry.current && (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-[0.6875rem] uppercase tracking-wider font-medium shrink-0">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-accent-soft text-accent font-mono text-xs font-medium shrink-0">
               Current
             </span>
           )}

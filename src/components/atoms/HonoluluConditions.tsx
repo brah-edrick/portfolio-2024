@@ -54,7 +54,7 @@ export const HonoluluConditions: React.FC<HonoluluConditionsProps> = ({
   return (
     <div
       title={tooltip}
-      className={`font-mono text-[0.6875rem] tracking-wider text-ink-muted min-w-0 min-h-[1rem] flex items-center ${className}`}
+      className={`font-mono text-xs tabular-nums text-ink-muted min-w-0 min-h-[1rem] flex items-center ${className}`}
     >
       {status === "ready" && weather && (
         <motion.div
@@ -63,7 +63,7 @@ export const HonoluluConditions: React.FC<HonoluluConditionsProps> = ({
           transition={{ duration: 0.2 }}
           className="flex items-center gap-1.5 whitespace-nowrap"
         >
-          <span className="hidden lg:inline uppercase text-ink-muted">HNL</span>
+          <span className="hidden lg:inline text-ink-muted">HNL</span>
           <span
             aria-hidden="true"
             className="hidden lg:inline text-hairline-strong"
@@ -85,7 +85,7 @@ export const HonoluluConditions: React.FC<HonoluluConditionsProps> = ({
               />
             </svg>
             <span>
-              {weather.windDirection} {weather.windSpeedKnots} KT
+              {weather.windDirection} {weather.windSpeedKnots} kt
             </span>
           </span>
           <span aria-hidden="true" className="text-hairline-strong">
@@ -100,7 +100,7 @@ export const HonoluluConditions: React.FC<HonoluluConditionsProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2 }}
-          className="truncate uppercase"
+          className="truncate"
         >
           <span className="hidden lg:inline">{SITE_CONFIG.location} · </span>
           <span>{SITE_CONFIG.coordinates}</span>

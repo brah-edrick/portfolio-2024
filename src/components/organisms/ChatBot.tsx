@@ -6,9 +6,11 @@ import { ChatFrame } from "../molecules/ChatFrame";
 import { BotText } from "../atoms/BotText";
 import { Prompt } from "../atoms/Prompt";
 import { UserText } from "../atoms/UserText";
-import { v4 as uuid } from "uuid";
 import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/data/portfolio";
+
+let nextMessageId = 0;
+const createMessageId = () => `msg-${++nextMessageId}`;
 
 type ChatPrompt = {
   label: string;
@@ -146,7 +148,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ isOpen, close }) => {
         const timerId = window.setTimeout(() => {
           setMessages((prev) => [
             ...prev,
-            { id: uuid(), sender: "bot", content },
+            { id: createMessageId(), sender: "bot", content },
           ]);
 
           if (index === botMessages.length - 1) {
@@ -184,7 +186,7 @@ export const ChatBot: React.FC<ChatBotProps> = ({ isOpen, close }) => {
     (prompt: ChatPrompt) => {
       setMessages((prev) => [
         ...prev,
-        { id: uuid(), sender: "user", content: prompt.label },
+        { id: createMessageId(), sender: "user", content: prompt.label },
       ]);
 
       if (prompt.botResponse) {
