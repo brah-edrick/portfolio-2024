@@ -60,7 +60,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       </span>
       {showLabel && (
         <span
-          className={`font-mono text-[0.6875rem] uppercase tracking-wider ${
+          className={`font-sans text-xs font-medium ${
             hideLabelOnTablet ? "hidden lg:inline" : ""
           }`}
         >

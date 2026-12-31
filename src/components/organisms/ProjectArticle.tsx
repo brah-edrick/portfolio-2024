@@ -30,18 +30,10 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
       transition={{ duration: 0.35, ease: "easeOut" }}
       className={`group border border-hairline bg-surface rounded-[6px] overflow-hidden transition-colors hover:border-hairline-strong ${className}`}
     >
-      {/* Swiss Metadata Strip */}
-      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-[0.6875rem] text-ink-muted">
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="text-accent font-medium">{project.index}</span>
-          <span aria-hidden="true" className="text-hairline-strong">
-            /
-          </span>
-          <span className="uppercase tracking-wider truncate">
-            {project.category}
-          </span>
-        </div>
-        <span className="shrink-0 ml-3">{project.year}</span>
+      {/* Metadata Strip */}
+      <div className="px-5 py-2.5 border-b border-hairline bg-surface-subtle/50 flex items-center justify-between font-mono text-xs text-ink-muted">
+        <span className="truncate min-w-0">{project.category}</span>
+        <span className="shrink-0 ml-3 tabular-nums">{project.year}</span>
       </div>
 
       {/* Preview */}
@@ -77,7 +69,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-mono text-[0.6875rem] uppercase tracking-wider no-underline transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-cta text-cta-ink hover:bg-cta-hover font-sans text-xs font-medium no-underline transition-colors"
               >
                 <span>Live</span>
                 <FontAwesomeIcon
@@ -91,7 +83,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.chromeStoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-mono text-[0.6875rem] uppercase tracking-wider text-ink no-underline transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-sans text-xs font-medium text-ink no-underline transition-colors"
               >
                 <FontAwesomeIcon icon={faChrome} className="w-3 h-3" />
                 <span>Chrome</span>
@@ -102,7 +94,7 @@ export const ProjectArticle: React.FC<ProjectArticleProps> = ({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-mono text-[0.6875rem] uppercase tracking-wider text-ink no-underline transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] border border-hairline bg-btn-secondary hover:bg-btn-secondary-hover hover:border-accent hover:text-accent font-sans text-xs font-medium text-ink no-underline transition-colors"
               >
                 <FontAwesomeIcon icon={faGithub} className="w-3 h-3" />
                 <span>Code</span>
